@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Commercial Studio &amp; Ad Exporter | Solar Pulse™</title>
-  <meta name="description" content="Broadcast motion-graphics commercial player, 16:9 and 9:16 video exporter, and production ad scripts for Solar Pulse™." />
+  <title>Commercial Film &amp; Ad Campaign Studio | Solar Pulse&trade;</title>
+  <meta name="description" content="Watch and export the official Solar Pulse commercial film in 16:9, 9:16 Reels, and 1:1 formats, plus high-resolution social ad posters." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #070b13;
-      --surface: #0f1623;
-      --surface-raised: #161f30;
-      --border: #1e293b;
+      --bg: #05080f;
+      --surface: #0b111e;
+      --surface-2: #111a2e;
+      --border: rgba(255, 255, 255, 0.1);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --dim: #64748b;
-      --accent: #f97316;
+      --solar: #f97316;
+      --amber: #fbbf24;
       --green: #10b981;
       --red: #ef4444;
+      --display: 'Outfit', sans-serif;
       --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     html, body {
@@ -33,17 +34,17 @@
       overflow-x: hidden;
     }
 
-    /* ── HEADER ── */
-    .studio-header {
-      border-bottom: 1px solid var(--border);
-      background: var(--bg);
-      padding: 14px 24px;
+    /* ── TOPBAR ── */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
+      background: rgba(5, 8, 15, 0.92);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
     }
-    .studio-header-inner {
-      max-width: 1240px;
+    .topbar-inner {
+      max-width: 1280px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -51,1214 +52,1706 @@
       gap: 16px;
       flex-wrap: wrap;
     }
-    .brand-id {
+    .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       color: var(--text);
       text-decoration: none;
-      font-weight: 700;
-      font-size: 1rem;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.15rem;
       letter-spacing: -0.02em;
     }
-    .brand-id img {
-      width: 28px;
-      height: 28px;
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+    .brand-tag {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--solar);
+      background: rgba(249, 115, 22, 0.12);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      padding: 3px 9px;
       border-radius: 6px;
     }
-    .brand-id span.sub {
-      color: var(--dim);
-      font-weight: 400;
-      font-size: 0.88rem;
-    }
-    .header-links {
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 18px;
       flex-wrap: wrap;
     }
-    .header-links a {
+    .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
+      font-size: 0.86rem;
+      font-weight: 600;
     }
-    .header-links a:hover {
+    .nav-links a:hover {
       color: var(--text);
     }
-    .header-links a.cta {
-      background: var(--accent);
-      color: #070b13;
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 6px;
+    .nav-links a.btn-launch {
+      background: var(--solar);
+      color: #05080f;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 8px;
     }
 
-    /* ── MAIN CONTAINER ── */
+    /* ── HERO STAGE ── */
     .container {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 40px 24px 80px;
+      padding: 36px 24px 88px;
     }
-    .intro-bar {
+    .stage-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 24px;
       flex-wrap: wrap;
-      margin-bottom: 28px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
     }
-    .intro-bar h1 {
-      font-size: clamp(1.65rem, 3vw, 2.25rem);
-      font-weight: 800;
+    .stage-header h1 {
+      font-family: var(--display);
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      font-weight: 900;
       letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 6px;
+      line-height: 1.08;
+      margin-bottom: 8px;
     }
-    .intro-bar p {
+    .stage-header h1 span {
+      color: var(--solar);
+    }
+    .stage-header p {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       max-width: 640px;
     }
-    .aspect-switcher {
+
+    .format-pills {
       display: inline-flex;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 3px;
+      border-radius: 10px;
+      padding: 4px;
       gap: 4px;
+      flex-wrap: wrap;
     }
-    .aspect-btn {
+    .fmt-btn {
       background: transparent;
       border: none;
       color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 7px;
       cursor: pointer;
+      font-variant-numeric: tabular-nums;
     }
-    .aspect-btn.active {
-      background: var(--surface-raised);
-      color: var(--text);
-      border: 1px solid var(--border);
+    .fmt-btn.active {
+      background: var(--solar);
+      color: #05080f;
     }
 
-    /* ── CINEMA WORKSTATION ── */
-    .workstation {
+    /* ── CINEMA LAYOUT ── */
+    .cinema-grid {
       display: grid;
-      grid-template-columns: 1fr 340px;
+      grid-template-columns: 1fr 350px;
       gap: 24px;
       align-items: start;
     }
-    @media (max-width: 980px) {
-      .workstation {
+    @media (max-width: 1024px) {
+      .cinema-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .player-shell {
+    .theater-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 14px;
       overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
-    .viewport-stage {
-      background: #030509;
+    .canvas-stage {
+      background: #020408;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      min-height: 440px;
-      position: relative;
+      padding: 18px;
+      min-height: 480px;
     }
-    canvas#adCanvas {
+    canvas#commercialCanvas {
       width: 100%;
-      max-width: 860px;
+      max-width: 900px;
       height: auto;
       aspect-ratio: 16 / 9;
-      background: #070b13;
-      border: 1px solid #1e293b;
-      border-radius: 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       display: block;
       cursor: pointer;
+      background: #05080f;
     }
-    canvas#adCanvas.vertical {
-      max-width: 340px;
+    canvas#commercialCanvas.fmt-9x16 {
+      max-width: 350px;
       aspect-ratio: 9 / 16;
     }
+    canvas#commercialCanvas.fmt-1x1 {
+      max-width: 520px;
+      aspect-ratio: 1 / 1;
+    }
 
-    /* ── TRANSPORT & TIMELINE BAR ── */
-    .transport-bar {
+    .sound-badge {
+      position: absolute;
+      top: 32px;
+      left: 32px;
+      background: rgba(5, 8, 15, 0.82);
+      border: 1px solid rgba(249, 115, 22, 0.5);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 10;
+    }
+    .sound-badge:hover {
+      background: var(--solar);
+      color: #05080f;
+    }
+
+    /* ── CONTROLS ── */
+    .controls-bar {
       padding: 16px 20px;
       background: var(--surface);
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
-    .timeline-track-wrap {
+    .scrubber-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
-    .timeline-slider {
+    .scrubber {
       flex: 1;
       -webkit-appearance: none;
       appearance: none;
       height: 6px;
-      background: var(--surface-raised);
-      border-radius: 3px;
+      background: var(--surface-2);
+      border-radius: 4px;
       outline: none;
       cursor: pointer;
     }
-    .timeline-slider::-webkit-slider-thumb {
+    .scrubber::-webkit-slider-thumb {
       -webkit-appearance: none;
-      width: 14px;
-      height: 14px;
-      border-radius: 2px;
-      background: var(--accent);
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      background: var(--solar);
       cursor: pointer;
     }
-    .timecode {
-      font-size: 0.8rem;
+    .tc-readout {
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--muted);
-      min-width: 115px;
-      text-align: right;
       font-variant-numeric: tabular-nums;
+      min-width: 112px;
+      text-align: right;
     }
-    .transport-controls {
+    .btn-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
-    .transport-left, .transport-right {
+    .btn-group {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .ctrl-btn {
-      background: var(--surface-raised);
+    .c-btn {
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 9px 15px;
+      border-radius: 8px;
       font-family: var(--sans);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
-    .ctrl-btn:hover {
-      border-color: var(--muted);
+    .c-btn:hover {
+      border-color: rgba(255, 255, 255, 0.28);
     }
-    .ctrl-btn.primary {
-      background: var(--accent);
-      color: #070b13;
-      border-color: var(--accent);
-      font-weight: 700;
+    .c-btn.primary {
+      background: var(--solar);
+      color: #05080f;
+      border-color: var(--solar);
+      font-weight: 800;
     }
-    .ctrl-btn.record-btn {
-      border-color: rgba(249, 115, 22, 0.45);
-      color: var(--accent);
+    .c-btn.export {
+      border-color: rgba(16, 185, 129, 0.5);
+      color: var(--green);
     }
-    .ctrl-btn.record-btn.recording {
+    .c-btn.export.recording {
       background: var(--red);
-      color: #ffffff;
+      color: #fff;
       border-color: var(--red);
     }
 
-    /* ── SCENE LIST SIDEBAR ── */
-    .scene-panel {
+    /* ── STORYBOARD CUTS ── */
+    .cuts-panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 14px;
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
-    .scene-panel h2 {
-      font-size: 0.92rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+    .cuts-panel h2 {
+      font-family: var(--display);
+      font-size: 1.05rem;
+      font-weight: 800;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
-    .scene-item {
-      padding: 10px 12px;
-      border-radius: 6px;
-      border: 1px solid transparent;
+    .cut-btn {
       background: rgba(255, 255, 255, 0.02);
-      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 11px 13px;
       text-align: left;
-      width: 100%;
       color: var(--text);
+      cursor: pointer;
       font-family: var(--sans);
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .scene-item:hover {
+    .cut-btn:hover {
       border-color: var(--border);
     }
-    .scene-item.active {
-      border-color: var(--accent);
-      background: rgba(249, 115, 22, 0.07);
+    .cut-btn.active {
+      border-color: var(--solar);
+      background: rgba(249, 115, 22, 0.09);
     }
-    .scene-time {
-      font-variant-numeric: tabular-nums;
+    .cut-time {
       font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--accent);
+      font-weight: 800;
+      color: var(--solar);
+      font-variant-numeric: tabular-nums;
       display: block;
       margin-bottom: 2px;
     }
-    .scene-title {
-      font-size: 0.86rem;
-      font-weight: 700;
+    .cut-title {
+      font-family: var(--display);
+      font-size: 0.95rem;
+      font-weight: 800;
       display: block;
       margin-bottom: 3px;
     }
-    .scene-caption {
+    .cut-desc {
       font-size: 0.78rem;
       color: var(--muted);
       line-height: 1.4;
       display: block;
     }
 
-    /* ── AD COPY & SCRIPTS SECTION ── */
-    .scripts-section {
-      margin-top: 56px;
-      padding-top: 40px;
+    /* ── VISUAL AD POSTER STUDIO (1-CLICK PNG ADS) ── */
+    .poster-section {
+      margin-top: 64px;
+      padding-top: 48px;
       border-top: 1px solid var(--border);
     }
-    .scripts-header {
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
       margin-bottom: 28px;
     }
-    .scripts-header h2 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
+    .sec-head h2 {
+      font-family: var(--display);
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
       margin-bottom: 6px;
     }
-    .scripts-header p {
+    .sec-head p {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       max-width: 680px;
     }
-    .scripts-grid {
+    .posters-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+      gap: 24px;
     }
-    .script-card {
+    .poster-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .poster-preview-wrap {
+      background: #020408;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .poster-canvas {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .poster-footer {
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .poster-meta strong {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+    .poster-meta span {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* ── SCRIPTS & CAPTION PACK ── */
+    .copy-section {
+      margin-top: 64px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+    .copy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+      gap: 20px;
+    }
+    .copy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
     }
-    .script-meta {
-      font-variant-numeric: tabular-nums;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--dim);
+    .copy-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--solar);
+      letter-spacing: 0.04em;
       margin-bottom: 6px;
     }
-    .script-card h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
+    .copy-card h3 {
+      font-family: var(--display);
+      font-size: 1.15rem;
+      font-weight: 800;
       margin-bottom: 12px;
     }
-    .script-body {
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      white-space: pre-line;
-      background: #070b13;
+    .copy-box {
+      background: #05080f;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 14px;
+      font-size: 0.87rem;
+      color: #e2e8f0;
+      white-space: pre-line;
       line-height: 1.6;
     }
 
     @media (max-width: 640px) {
-      .container {
-        padding: 24px 14px 60px;
-      }
-      .viewport-stage {
-        padding: 10px;
-        min-height: 240px;
-      }
-      .transport-controls {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .transport-left, .transport-right {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .ctrl-btn {
-        flex: 1;
-        justify-content: center;
-      }
+      .container { padding: 24px 14px 64px; }
+      .canvas-stage { min-height: 260px; padding: 10px; }
+      .btn-row { flex-direction: column; align-items: stretch; }
+      .btn-group { width: 100%; justify-content: space-between; }
+      .c-btn { flex: 1; justify-content: center; }
     }
   </style>
 </head>
 <body>
 
-  <header class="studio-header">
-    <div class="studio-header-inner">
-      <a href="/landing/index.html" class="brand-id">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/landing/index.html" class="brand">
         <img src="/brand/solar-pulse-mark-dark.svg" alt="Solar Pulse" />
-        <span>Solar Pulse™</span>
-        <span class="sub">/ Commercial Cut (30.0s)</span>
+        <span>Solar Pulse&trade;</span>
+        <span class="brand-tag">Ad Studio</span>
       </a>
-      <nav class="header-links">
-        <a href="/landing/index.html">Overview</a>
-        <a href="/brand.html">Brand Assets</a>
-        <a href="/index.html#/calculator" class="cta">Open Calculator →</a>
+      <nav class="nav-links">
+        <a href="/landing/index.html">Product Tour</a>
+        <a href="#posters">Social Ad Posters</a>
+        <a href="#scripts">Ad Copy</a>
+        <a href="/brand.html">Brand Kit</a>
+        <a href="/index.html#/calculator" class="btn-launch">Try Calculator →</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <div class="intro-bar">
+    <div class="stage-header">
       <div>
-        <h1>Product Commercial &amp; Video Exporter</h1>
+        <h1>Own the Sun. <span>Never Lose Power.</span></h1>
         <p>
-          A 30-second motion-graphics commercial built on real electrical and financial telemetry. Switch between 16:9 widescreen and 9:16 vertical reel formats, or export a `.webm` video file directly from your browser.
+          Official 30-second launch film combining real photography, dynamic energy-flow HUD animations, and a synthesized 118 BPM soundtrack. Switch aspect ratios or export ready-to-post video and image ads in one click.
         </p>
       </div>
-      <div class="aspect-switcher" role="group" aria-label="Video aspect ratio">
-        <button type="button" class="aspect-btn active" id="btn16x9" onclick="setAspect('16:9')">16:9 Landscape (LinkedIn / YouTube)</button>
-        <button type="button" class="aspect-btn" id="btn9x16" onclick="setAspect('9:16')">9:16 Vertical (Reels / Shorts)</button>
+      <div class="format-pills" role="group" aria-label="Aspect Ratio">
+        <button type="button" class="fmt-btn active" id="fmt16x9" onclick="switchFormat('16:9')">16:9 Widescreen (YouTube / LinkedIn)</button>
+        <button type="button" class="fmt-btn" id="fmt9x16" onclick="switchFormat('9:16')">9:16 Vertical (Reels / TikTok / Status)</button>
+        <button type="button" class="fmt-btn" id="fmt1x1" onclick="switchFormat('1:1')">1:1 Square (Feed Ad)</button>
       </div>
     </div>
 
-    <div class="workstation">
-      <!-- Left: Canvas Cinema Player -->
-      <div class="player-shell">
-        <div class="viewport-stage">
-          <canvas id="adCanvas" width="1920" height="1080" title="Click to Play / Pause"></canvas>
+    <div class="cinema-grid">
+      <!-- Left: Cinema Canvas Stage -->
+      <div class="theater-card">
+        <div class="canvas-stage">
+          <button type="button" class="sound-badge" id="soundBadgeBtn" onclick="enableAudioAndPlay()">
+            <span id="soundBadgeText">Click for Soundtrack + Voiceover</span>
+          </button>
+          <canvas id="commercialCanvas" width="1920" height="1080" title="Click to Play / Pause"></canvas>
         </div>
-        <div class="transport-bar">
-          <div class="timeline-track-wrap">
-            <input
-              type="range"
-              id="scrubber"
-              class="timeline-slider"
-              min="0"
-              max="30"
-              step="0.02"
-              value="0"
-              aria-label="Commercial timeline scrubber"
-            />
-            <span class="timecode" id="timecodeDisplay">00:00.0 / 00:30.0</span>
+
+        <div class="controls-bar">
+          <div class="scrubber-row">
+            <input type="range" id="timelineRange" class="scrubber" min="0" max="30" step="0.02" value="0" aria-label="Commercial timeline" />
+            <span class="tc-readout" id="tcReadout">00:00.0 / 00:30.0</span>
           </div>
-          <div class="transport-controls">
-            <div class="transport-left">
-              <button type="button" class="ctrl-btn primary" id="playPauseBtn" onclick="togglePlay()">Play Commercial</button>
-              <button type="button" class="ctrl-btn" onclick="restartAd()">Restart</button>
-              <button type="button" class="ctrl-btn" id="audioBtn" onclick="toggleAudio()">Sound: On</button>
+          <div class="btn-row">
+            <div class="btn-group">
+              <button type="button" class="c-btn primary" id="playBtn" onclick="togglePlayback()">Pause Film</button>
+              <button type="button" class="c-btn" onclick="restartFilm()">Restart</button>
+              <button type="button" class="c-btn" id="muteBtn" onclick="toggleSound()">Audio: On</button>
+              <button type="button" class="c-btn" id="voBtn" onclick="toggleVoiceover()">Voiceover: On</button>
             </div>
-            <div class="transport-right">
-              <button type="button" class="ctrl-btn record-btn" id="exportVideoBtn" onclick="exportCommercialVideo()">
-                Export Video (.webm)
+            <div class="btn-group">
+              <button type="button" class="c-btn export" id="recordBtn" onclick="exportWebmVideo()">
+                Download Video (.webm)
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Right: 5-Act Editorial Cut Sheet -->
-      <aside class="scene-panel" aria-label="Commercial scene breakdown">
-        <h2>Editorial Cut Sheet (30.0s)</h2>
+      <!-- Right: 5-Scene Director's Cut Sheet -->
+      <aside class="cuts-panel" aria-label="Scene Breakdown">
+        <h2>Director's Storyboard (30s)</h2>
 
-        <button type="button" class="scene-item active" data-scene="0" onclick="jumpToTime(0)">
-          <span class="scene-time">00.0s – 05.5s</span>
-          <span class="scene-title">Act I: The Surge Fault</span>
-          <span class="scene-caption">7:14 PM grid drop. A 1.5 HP compressor kicks in, spiking draw to 3,850W and tripping an undersized inverter.</span>
+        <button type="button" class="cut-btn active" data-cut="0" onclick="seekTo(0)">
+          <span class="cut-time">00.0s – 06.0s • THE HOOK</span>
+          <span class="cut-title">1. When the Grid Goes Dark</span>
+          <span class="cut-desc">7:15 PM blackout hits. While the neighborhood drops to zero, one home stays lit on pure solar intelligence.</span>
         </button>
 
-        <button type="button" class="scene-item" data-scene="1" onclick="jumpToTime(5.5)">
-          <span class="scene-time">05.5s – 12.5s</span>
-          <span class="scene-title">Act II: Appliance-Level Sizing</span>
-          <span class="scene-caption">Live load audit across refrigeration, borehole pump, HVAC, and lighting—calculating continuous kW and starting surge.</span>
+        <button type="button" class="cut-btn" data-cut="1" onclick="seekTo(6.0)">
+          <span class="cut-time">06.0s – 12.5s • THE PROBLEM</span>
+          <span class="cut-title">2. Stop Guessing Your Inverter</span>
+          <span class="cut-desc">Most solar quotes trip the moment your AC and water pump kick on together. Solar Pulse sizes every surge watt upfront.</span>
         </button>
 
-        <button type="button" class="scene-item" data-scene="2" onclick="jumpToTime(12.5)">
-          <span class="scene-time">12.5s – 19.0s</span>
-          <span class="scene-title">Act III: Blackout Lifeline Simulation</span>
-          <span class="scene-caption">Isolating critical circuits on a 13.5 kWh LiFePO4 bank extends overnight outage autonomy from 4.8 hours to 19.2 hours.</span>
+        <button type="button" class="cut-btn" data-cut="2" onclick="seekTo(12.5)">
+          <span class="cut-time">12.5s – 19.0s • NIGHT AUTONOMY</span>
+          <span class="cut-title">3. 19.2 Hours of Overnight Backup</span>
+          <span class="cut-desc">Inside the battery room: see how Smart Critical Shield stretches a 13.5 kWh LiFePO4 bank through the entire night.</span>
         </button>
 
-        <button type="button" class="scene-item" data-scene="3" onclick="jumpToTime(19.0)">
-          <span class="scene-time">19.0s – 25.0s</span>
-          <span class="scene-title">Act IV: 25-Year Cashflow Proof</span>
-          <span class="scene-caption">Compounding utility tariff and generator fuel displacement plotted over 25 years, hitting break-even at Year 3.4.</span>
+        <button type="button" class="cut-btn" data-cut="3" onclick="seekTo(19.0)">
+          <span class="cut-time">19.0s – 25.0s • THE PAYBACK</span>
+          <span class="cut-title">4. Turn Fuel Bills Into Wealth</span>
+          <span class="cut-desc">Watch 25 years of diesel and utility tariff inflation transform into $49,200+ in net solar savings.</span>
         </button>
 
-        <button type="button" class="scene-item" data-scene="4" onclick="jumpToTime(25.0)">
-          <span class="scene-time">25.0s – 30.0s</span>
-          <span class="scene-title">Act V: End Slate &amp; Call to Action</span>
-          <span class="scene-caption">Solar Pulse™ emblem lockup, URL, and direct sizing prompt.</span>
+        <button type="button" class="cut-btn" data-cut="4" onclick="seekTo(25.0)">
+          <span class="cut-time">25.0s – 30.0s • THE FINALE</span>
+          <span class="cut-title">5. Size Your System in 60 Seconds</span>
+          <span class="cut-desc">Multi-device dashboard reveal (Phone + Laptop) with instant call-to-action at solar-pulse1.web.app.</span>
         </button>
       </aside>
     </div>
 
-    <!-- ── PRODUCTION AD COPY & VOICEOVER SCRIPTS ── -->
-    <section class="scripts-section">
-      <div class="scripts-header">
-        <h2>Production Ad Copy &amp; Voiceover Scripts</h2>
-        <p>
-          Written in direct engineering prose without marketing clichés, buzzwords, or filler. Ready for LinkedIn sponsored posts, video voiceovers, and installer outreach.
-        </p>
+    <!-- ── HIGH-IMPACT SOCIAL AD POSTERS (1-CLICK PNG DOWNLOAD) ── -->
+    <section class="poster-section" id="posters">
+      <div class="sec-head">
+        <div>
+          <h2>Ready-to-Post Social Ad Creatives (1080×1080 PNG)</h2>
+          <p>
+            Need static image ads for LinkedIn, Instagram, X, or WhatsApp Status? Download these three high-contrast photo ad cards rendered directly from our brand engine.
+          </p>
+        </div>
       </div>
 
-      <div class="scripts-grid">
-        <div class="script-card">
-          <div>
-            <div class="script-meta">30-SECOND VOICEOVER SCRIPT (16:9 &amp; 9:16)</div>
-            <h3>Broadcast Commercial Voiceover</h3>
-            <div class="script-body" id="script-vo">[00:00] Most solar installations don't fail on the roof. They fail in the sizing math.
-[00:05] When the grid drops at 7 PM and a borehole pump or AC compressor kicks on, a rough estimate trips the inverter.
-[00:12] Solar Pulse models your exact appliance loads, motor starting surge, and critical backup circuits before you buy a single panel.
-[00:19] Test live battery drain during a blackout, and compare your 25-year payback against grid tariffs and generator fuel.
-[00:25] Size the load. Prove the payback. Run your numbers free at solar-pulse1.web.app.</div>
+      <div class="posters-grid">
+        <div class="poster-card">
+          <div class="poster-preview-wrap">
+            <canvas id="poster1" class="poster-canvas" width="1080" height="1080"></canvas>
           </div>
-          <button type="button" class="ctrl-btn" onclick="copyAdText('script-vo', this)">Copy Voiceover Script</button>
+          <div class="poster-footer">
+            <div class="poster-meta">
+              <strong>Ad 01: The Blackout Hook</strong>
+              <span>1080 × 1080 px • Residential Home</span>
+            </div>
+            <button type="button" class="c-btn primary" onclick="downloadPoster('poster1', 'solar-pulse-ad-blackout-1080.png')">Download PNG ↓</button>
+          </div>
         </div>
 
-        <div class="script-card">
+        <div class="poster-card">
+          <div class="poster-preview-wrap">
+            <canvas id="poster2" class="poster-canvas" width="1080" height="1080"></canvas>
+          </div>
+          <div class="poster-footer">
+            <div class="poster-meta">
+              <strong>Ad 02: Battery &amp; Surge Proof</strong>
+              <span>1080 × 1080 px • LiFePO4 Storage</span>
+            </div>
+            <button type="button" class="c-btn primary" onclick="downloadPoster('poster2', 'solar-pulse-ad-battery-1080.png')">Download PNG ↓</button>
+          </div>
+        </div>
+
+        <div class="poster-card">
+          <div class="poster-preview-wrap">
+            <canvas id="poster3" class="poster-canvas" width="1080" height="1080"></canvas>
+          </div>
+          <div class="poster-footer">
+            <div class="poster-meta">
+              <strong>Ad 03: 25-Year ROI Payback</strong>
+              <span>1080 × 1080 px • Multi-Device App</span>
+            </div>
+            <button type="button" class="c-btn primary" onclick="downloadPoster('poster3', 'solar-pulse-ad-roi-1080.png')">Download PNG ↓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CATCHY AD SCRIPTS & SOCIAL CAPTIONS ── -->
+    <section class="copy-section" id="scripts">
+      <div class="sec-head">
+        <div>
+          <h2>High-Converting Ad Scripts &amp; Captions</h2>
+          <p>
+            Punchy, human-written hooks engineered to stop the scroll on LinkedIn, Instagram Reels, YouTube Shorts, and X.
+          </p>
+        </div>
+      </div>
+
+      <div class="copy-grid">
+        <div class="copy-card">
           <div>
-            <div class="script-meta">LINKEDIN / X VIDEO AD CAPTION</div>
-            <h3>Direct Problem-Solution Post</h3>
-            <div class="script-body" id="script-linkedin">A 3.5 kVA inverter looks enough on paper—until a 750W water pump and a 1.5 HP air conditioner start on the same phase.
+            <div class="copy-label">30-SECOND COMMERCIAL VOICEOVER</div>
+            <h3>The Launch Film Script</h3>
+            <div class="copy-box" id="copy-vo">[0:00] 7:15 PM. The grid goes dark. Why does one house on the street never flicker?
+[0:06] Because they didn't guess their solar size. Most inverters trip the second your AC and borehole pump start together.
+[0:12] Solar Pulse calculates every appliance watt and motor surge upfront—then shows you how to stretch your battery to 19 hours overnight.
+[0:19] Even better? It proves the exact month your solar system pays for itself against fuel and grid tariffs.
+[0:25] Size your home in 60 seconds. Free at solar-pulse1.web.app.</div>
+          </div>
+          <button type="button" class="c-btn" onclick="copyTextById('copy-vo', this)">Copy Voiceover Script</button>
+        </div>
 
-We built Solar Pulse&trade; so homeowners, facility managers, and solar contractors can audit real electrical loads before committing capital.
+        <div class="copy-card">
+          <div>
+            <div class="copy-label">LINKEDIN / X VIRAL HOOK</div>
+            <h3>The "Expensive Mistake" Ad</h3>
+            <div class="copy-box" id="copy-social">The most expensive mistake in solar happens before a single panel touches your roof.
 
-In one workspace:
-- Calculate daily kWh, continuous inverter kW, and inductive surge headroom
-- Stress-test LiFePO4 battery duration under simulated grid blackouts
-- Model 25-year cumulative cashflow against utility inflation and diesel generator runtime
+You buy a 3.5 kVA inverter based on a rough guess.
+Then 7 PM hits. The fridge is running, the 1.5 HP AC kicks on, somebody flips the water pump—and the whole house trips into darkness.
 
-Run a complete sizing audit in your browser (no sign-up required for the calculator):
+We built Solar Pulse&trade; to end guesswork in clean energy:
+• Add your exact appliances and see real continuous + starting surge wattage
+• Simulate a midnight blackout and watch how long your LiFePO4 bank actually survives
+• Compare 25-year solar cashflow against rising grid tariffs and diesel costs
+
+Test your home or commercial load in 60 seconds (free, instant, in your browser):
 https://solar-pulse1.web.app/#/calculator</div>
           </div>
-          <button type="button" class="ctrl-btn" onclick="copyAdText('script-linkedin', this)">Copy LinkedIn Ad Copy</button>
+          <button type="button" class="c-btn" onclick="copyTextById('copy-social', this)">Copy Social Caption</button>
         </div>
 
-        <div class="script-card">
+        <div class="copy-card">
           <div>
-            <div class="script-meta">B2B SOLAR INSTALLER / EPC OUTREACH</div>
-            <h3>Contractor Proposal Pitch</h3>
-            <div class="script-body" id="script-b2b">When a client asks why they need a 5 kW hybrid inverter and 13.5 kWh of storage instead of a cheaper 3 kW quote, show them the telemetry.
+            <div class="copy-label">WHATSAPP / INSTAGRAM REELS CAPTION</div>
+            <h3>Short &amp; Punchy Hook</h3>
+            <div class="copy-box" id="copy-short">Will your solar battery actually last till 6 AM—or die by midnight?
 
-Solar Pulse&trade; gives installers an interactive load and ROI workstation to walk clients through:
-1. Critical vs. non-critical load separation during grid outages
-2. Exact 400W panel count adjusted for regional peak sun hours and roof tilt
-3. Year-by-year payback curves factoring in generator fuel savings
+Before you spend a single naira or dollar on panels and batteries, test your real house load on Solar Pulse&trade;:
 
-Launch the sizing workstation:
+1. Pick your appliances (ACs, freezer, pump, lights)
+2. See the exact inverter kW &amp; battery bank you need
+3. Watch your 25-year savings curve vs. generator fuel
+
+Run your free solar check now:
 https://solar-pulse1.web.app</div>
           </div>
-          <button type="button" class="ctrl-btn" onclick="copyAdText('script-b2b', this)">Copy B2B Installer Copy</button>
+          <button type="button" class="c-btn" onclick="copyTextById('copy-short', this)">Copy Short Ad</button>
         </div>
       </div>
     </section>
   </main>
 
   <script>
-    const canvas = document.getElementById('adCanvas');
+    // ── PRELOAD REAL PHOTOGRAPHY ASSETS ──
+    const IMAGE_SOURCES = {
+      residential: '/landing/img/usecase-residential.jpg',
+      storage: '/landing/img/feature-storage.jpg',
+      installers: '/landing/img/usecase-installers.jpg',
+      commercial: '/landing/img/usecase-commercial.jpg',
+      farm: '/landing/img/bg-solar-farm.jpg',
+      hero: '/landing/hero.jpg'
+    };
+
+    const IMAGES = {};
+    let loadedCount = 0;
+    const totalImages = Object.keys(IMAGE_SOURCES).length;
+
+    Object.entries(IMAGE_SOURCES).forEach(([key, src]) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        loadedCount++;
+        if (loadedCount === totalImages) {
+          renderAllPosters();
+          renderFrame(currentTime);
+        }
+      };
+      img.src = src;
+      IMAGES[key] = img;
+    });
+
+    // ── COMMERCIAL PLAYER STATE ──
+    const canvas = document.getElementById('commercialCanvas');
     const ctx = canvas.getContext('2d');
-    const scrubber = document.getElementById('scrubber');
-    const timecodeDisplay = document.getElementById('timecodeDisplay');
-    const playPauseBtn = document.getElementById('playPauseBtn');
-    const audioBtn = document.getElementById('audioBtn');
-    const exportVideoBtn = document.getElementById('exportVideoBtn');
-    const sceneItems = document.querySelectorAll('.scene-item');
+    const timelineRange = document.getElementById('timelineRange');
+    const tcReadout = document.getElementById('tcReadout');
+    const playBtn = document.getElementById('playBtn');
+    const muteBtn = document.getElementById('muteBtn');
+    const voBtn = document.getElementById('voBtn');
+    const recordBtn = document.getElementById('recordBtn');
+    const soundBadgeBtn = document.getElementById('soundBadgeBtn');
+    const soundBadgeText = document.getElementById('soundBadgeText');
+    const cutButtons = document.querySelectorAll('.cut-btn');
 
     const DURATION = 30.0;
     let currentTime = 0;
-    let isPlaying = false;
-    let lastFrameTs = 0;
-    let aspect = '16:9';
-    let soundEnabled = true;
+    let isPlaying = true;
+    let lastTimestamp = 0;
+    let format = '16:9';
+    let audioEnabled = true;
+    let voiceoverEnabled = true;
+    let userInteractedAudio = false;
     let audioCtx = null;
-    let lastCueIndex = -1;
-    let activeRecorder = null;
+    let lastBeatIndex = -1;
+    let lastSpokenScene = -1;
+    let mediaRecorder = null;
 
-    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+    // Floating solar energy particles for atmospheric polish
+    const PARTICLES = Array.from({ length: 34 }, (_, i) => ({
+      x: (i * 73) % 100 / 100,
+      y: (i * 41) % 100 / 100,
+      r: 2 + (i % 4) * 1.4,
+      speedY: 0.025 + (i % 5) * 0.008,
+      speedX: ((i % 3) - 1) * 0.008,
+      hue: i % 3 === 0 ? '#10b981' : i % 2 === 0 ? '#fbbf24' : '#f97316'
+    }));
+
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
     function easeOutCubic(x) { return 1 - Math.pow(1 - clamp(x, 0, 1), 3); }
-    function easeInOutCubic(x) {
+    function easeOutBack(x) {
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
       const t = clamp(x, 0, 1);
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
     }
 
-    // Procedural broadcast sound cues (Web Audio API — zero external MP3 dependencies)
-    function triggerAudioCue(cueId) {
-      if (!soundEnabled) return;
+    // ── PROCEDURAL 118 BPM SOUNDTRACK + VOICEOVER ENGINE ──
+    const SCENE_VO_LINES = [
+      'Seven fifteen PM. The grid goes dark. Why does one house on the street never flicker?',
+      'Because they did not guess their inverter size. Solar Pulse calculates every appliance watt and motor starting surge upfront.',
+      'Inside the battery room, Smart Critical Shield stretches your lithium bank to nineteen point two hours overnight.',
+      'Watch twenty-five years of generator fuel and utility bills turn into forty-nine thousand dollars in net savings.',
+      'Own the sun. Size your solar system in sixty seconds at solar pulse one dot web dot app.'
+    ];
+
+    function triggerVoiceoverForScene(sceneIdx) {
+      if (!voiceoverEnabled || !userInteractedAudio || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(SCENE_VO_LINES[sceneIdx]);
+        utter.rate = 1.06;
+        utter.pitch = 1.0;
+        utter.volume = 0.95;
+        window.speechSynthesis.speak(utter);
+      } catch (_) {}
+    }
+
+    function playBeatStep(beatIdx, sceneIdx) {
+      if (!audioEnabled || !userInteractedAudio) return;
       try {
         if (!audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) return;
-          audioCtx = new AudioContextClass();
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
         }
         if (audioCtx.state === 'suspended') audioCtx.resume();
         const now = audioCtx.currentTime;
 
-        if (cueId === 0) {
-          // Act I: Low sub-bass pulse + fault alert tone
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(110, now);
-          osc.frequency.exponentialRampToValueAtTime(52, now + 0.45);
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
-          osc.connect(gain).connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.52);
-        } else if (cueId === 1 || cueId === 2 || cueId === 3) {
-          // Precision telemetry tick + warm harmonicfifth
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          const freqs = [220, 277.18, 329.63];
-          osc.frequency.setValueAtTime(freqs[cueId - 1], now);
-          gain.gain.setValueAtTime(0.09, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-          osc.connect(gain).connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.36);
-        } else if (cueId === 4) {
-          // Act V: Resolve chord (A2 + E3 + C#4)
-          [110, 164.81, 277.18].forEach((f, idx) => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(f, now + idx * 0.04);
-            gain.gain.setValueAtTime(0.06, now + idx * 0.04);
-            gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.1);
-            osc.connect(gain).connect(audioCtx.destination);
-            osc.start(now + idx * 0.04);
-            osc.stop(now + 1.15);
+        // 118 BPM pulse: Kick on even beats, warm bass note + hi-hat on every half-beat
+        const isDownbeat = beatIdx % 2 === 0;
+        if (isDownbeat) {
+          // Punchy sub kick
+          const kickOsc = audioCtx.createOscillator();
+          const kickGain = audioCtx.createGain();
+          kickOsc.type = 'sine';
+          kickOsc.frequency.setValueAtTime(115, now);
+          kickOsc.frequency.exponentialRampToValueAtTime(38, now + 0.16);
+          kickGain.gain.setValueAtTime(0.18, now);
+          kickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          kickOsc.connect(kickGain).connect(audioCtx.destination);
+          kickOsc.start(now);
+          kickOsc.stop(now + 0.19);
+        }
+
+        // Warm synth bass progression per scene
+        const rootNotes = [55.0, 65.41, 73.42, 82.41, 110.0]; // A1, C2, D2, E2, A2
+        const freq = rootNotes[sceneIdx % rootNotes.length] * (beatIdx % 4 === 3 ? 1.5 : 1);
+        const bassOsc = audioCtx.createOscillator();
+        const bassGain = audioCtx.createGain();
+        bassOsc.type = 'triangle';
+        bassOsc.frequency.setValueAtTime(freq, now);
+        bassGain.gain.setValueAtTime(0.07, now);
+        bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        bassOsc.connect(bassGain).connect(audioCtx.destination);
+        bassOsc.start(now);
+        bassOsc.stop(now + 0.24);
+
+        // Shimmer chord stab on scene transitions (every 12 half-beats)
+        if (beatIdx % 12 === 0) {
+          [220, 277.18, 329.63, 440].forEach((cFreq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(cFreq, now + i * 0.02);
+            g.gain.setValueAtTime(0.035, now + i * 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + 0.85);
+            o.connect(g).connect(audioCtx.destination);
+            o.start(now + i * 0.02);
+            o.stop(now + 0.9);
           });
         }
       } catch (_) {}
     }
 
-    function setAspect(nextAspect) {
-      aspect = nextAspect;
-      document.getElementById('btn16x9').classList.toggle('active', aspect === '16:9');
-      document.getElementById('btn9x16').classList.toggle('active', aspect === '9:16');
-      if (aspect === '16:9') {
+    function enableAudioAndPlay() {
+      userInteractedAudio = true;
+      audioEnabled = true;
+      soundBadgeBtn.style.display = 'none';
+      if (currentTime > 28) currentTime = 0;
+      lastSpokenScene = -1;
+      isPlaying = true;
+      lastTimestamp = 0;
+      playBtn.textContent = 'Pause Film';
+      requestAnimationFrame(loop);
+    }
+
+    function switchFormat(nextFmt) {
+      format = nextFmt;
+      document.getElementById('fmt16x9').classList.toggle('active', format === '16:9');
+      document.getElementById('fmt9x16').classList.toggle('active', format === '9:16');
+      document.getElementById('fmt1x1').classList.toggle('active', format === '1:1');
+
+      canvas.classList.remove('fmt-9x16', 'fmt-1x1');
+      if (format === '16:9') {
         canvas.width = 1920;
         canvas.height = 1080;
-        canvas.classList.remove('vertical');
-      } else {
+      } else if (format === '9:16') {
         canvas.width = 1080;
         canvas.height = 1920;
-        canvas.classList.add('vertical');
+        canvas.classList.add('fmt-9x16');
+      } else {
+        canvas.width = 1080;
+        canvas.height = 1080;
+        canvas.classList.add('fmt-1x1');
       }
       renderFrame(currentTime);
     }
 
-    function drawGridBackground(w, h) {
-      ctx.fillStyle = '#070b13';
-      ctx.fillRect(0, 0, w, h);
+    // ── CANVAS DRAWING HELPERS ──
+    function drawCoverImage(targetCtx, img, w, h, zoom = 1.0, panX = 0, panY = 0, brightness = 1.0) {
+      targetCtx.save();
+      if (!img || !img.complete || !img.naturalWidth) {
+        targetCtx.fillStyle = '#070b14';
+        targetCtx.fillRect(0, 0, w, h);
+        targetCtx.restore();
+        return;
+      }
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
+      const scale = Math.max(w / iw, h / ih) * zoom;
+      const dw = iw * scale;
+      const dh = ih * scale;
+      const dx = (w - dw) * (0.5 + panX);
+      const dy = (h - dh) * (0.5 + panY);
 
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.05)';
-      ctx.lineWidth = 1;
-      const step = Math.round(Math.min(w, h) / 14);
-      for (let x = 0; x < w; x += step) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, h);
-        ctx.stroke();
+      if (brightness !== 1.0) {
+        targetCtx.filter = `brightness(${brightness}) contrast(1.08)`;
       }
-      for (let y = 0; y < h; y += step) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(w, y);
-        ctx.stroke();
-      }
+      targetCtx.drawImage(img, dx, dy, dw, dh);
+      targetCtx.filter = 'none';
+      targetCtx.restore();
     }
 
-    function drawTopHud(w, h, t, actLabel) {
-      const padX = Math.round(w * 0.06);
-      const padY = Math.round(h * 0.055);
-      const scale = Math.min(w, h) / 1080;
-
-      // Brand mark mini sun-pulse
-      ctx.save();
-      ctx.font = `700 ${Math.round(22 * scale)}px "Plus Jakarta Sans", sans-serif`;
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillText('SOLAR PULSE', padX, padY);
-
-      ctx.font = `500 ${Math.round(18 * scale)}px "Plus Jakarta Sans", sans-serif`;
-      ctx.fillStyle = '#64748b';
-      const tc = `TC 00:${String(Math.floor(t)).padStart(2, '0')}.${String(Math.floor((t % 1) * 10))}`;
-      ctx.textAlign = 'right';
-      ctx.fillText(`${actLabel}  |  ${tc}`, w - padX, padY);
-      ctx.restore();
-
-      // Bottom progress bar
-      ctx.fillStyle = '#161f30';
-      ctx.fillRect(padX, h - Math.round(36 * scale), w - padX * 2, Math.round(4 * scale));
-      ctx.fillStyle = '#f97316';
-      ctx.fillRect(padX, h - Math.round(36 * scale), (w - padX * 2) * (t / DURATION), Math.round(4 * scale));
+    function drawCinemaVignette(targetCtx, w, h, topAlpha = 0.55, bottomAlpha = 0.88) {
+      const grad = targetCtx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, `rgba(5, 8, 15, ${topAlpha})`);
+      grad.addColorStop(0.45, 'rgba(5, 8, 15, 0.25)');
+      grad.addColorStop(1, `rgba(5, 8, 15, ${bottomAlpha})`);
+      targetCtx.fillStyle = grad;
+      targetCtx.fillRect(0, 0, w, h);
     }
 
-    function drawSolarEmblem(cx, cy, radius) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      const s = radius / 40;
-      ctx.scale(s, s);
+    function drawRoundedRect(targetCtx, x, y, w, h, r) {
+      targetCtx.beginPath();
+      targetCtx.moveTo(x + r, y);
+      targetCtx.arcTo(x + w, y, x + w, y + h, r);
+      targetCtx.arcTo(x + w, y + h, x, y + h, r);
+      targetCtx.arcTo(x, y + h, x, y, r);
+      targetCtx.arcTo(x, y, x + w, y, r);
+      targetCtx.closePath();
+    }
 
-      // Outer ring
-      ctx.beginPath();
-      ctx.arc(0, 0, 32, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(249, 115, 22, 0.35)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
+    function drawSunPulseLogo(targetCtx, cx, cy, r) {
+      targetCtx.save();
+      targetCtx.translate(cx, cy);
+      const s = r / 42;
+      targetCtx.scale(s, s);
+
+      // Warm outer halo
+      const halo = targetCtx.createRadialGradient(0, 0, 10, 0, 0, 52);
+      halo.addColorStop(0, 'rgba(249, 115, 22, 0.55)');
+      halo.addColorStop(1, 'rgba(249, 115, 22, 0)');
+      targetCtx.fillStyle = halo;
+      targetCtx.beginPath();
+      targetCtx.arc(0, 0, 52, 0, Math.PI * 2);
+      targetCtx.fill();
 
       // 12 Rays
-      ctx.fillStyle = '#f97316';
+      targetCtx.fillStyle = '#f97316';
       for (let i = 0; i < 12; i++) {
+        targetCtx.save();
+        targetCtx.rotate((i * 30 * Math.PI) / 180);
+        targetCtx.beginPath();
+        targetCtx.moveTo(0, -39);
+        targetCtx.lineTo(-4, -26);
+        targetCtx.lineTo(4, -26);
+        targetCtx.closePath();
+        targetCtx.fill();
+        targetCtx.restore();
+      }
+
+      // Core disc
+      targetCtx.beginPath();
+      targetCtx.arc(0, 0, 23, 0, Math.PI * 2);
+      targetCtx.fillStyle = '#070b13';
+      targetCtx.fill();
+      targetCtx.strokeStyle = '#f97316';
+      targetCtx.lineWidth = 3;
+      targetCtx.stroke();
+
+      // Pulse wave
+      targetCtx.beginPath();
+      targetCtx.moveTo(-20, 0);
+      targetCtx.lineTo(-9, 0);
+      targetCtx.lineTo(-4, -14);
+      targetCtx.lineTo(1, 13);
+      targetCtx.lineTo(6, -7);
+      targetCtx.lineTo(10, 0);
+      targetCtx.lineTo(20, 0);
+      targetCtx.strokeStyle = '#fde047';
+      targetCtx.lineWidth = 3.2;
+      targetCtx.lineCap = 'round';
+      targetCtx.lineJoin = 'round';
+      targetCtx.stroke();
+      targetCtx.restore();
+    }
+
+    function drawParticles(targetCtx, w, h, t) {
+      targetCtx.save();
+      PARTICLES.forEach((p) => {
+        const px = ((p.x + p.speedX * t) % 1 + 1) % 1 * w;
+        const py = ((p.y - p.speedY * t) % 1 + 1) % 1 * h;
+        targetCtx.beginPath();
+        targetCtx.arc(px, py, p.r, 0, Math.PI * 2);
+        targetCtx.fillStyle = p.hue;
+        targetCtx.globalAlpha = 0.45 + 0.35 * Math.sin(t * 3 + p.x * 10);
+        targetCtx.fill();
+      });
+      targetCtx.restore();
+    }
+
+    function drawTopBrandBar(w, h, t, pillLabel) {
+      const s = Math.min(w, h) / 1080;
+      const padX = Math.round(w * 0.055);
+      const padY = Math.round(h * 0.055);
+
+      ctx.save();
+      drawSunPulseLogo(ctx, padX + Math.round(22 * s), padY, Math.round(22 * s));
+      ctx.font = `800 ${Math.round(26 * s)}px Outfit, sans-serif`;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('SOLAR PULSE', padX + Math.round(54 * s), padY + Math.round(9 * s));
+
+      // Right Scene Pill
+      ctx.font = `700 ${Math.round(17 * s)}px "Plus Jakarta Sans", sans-serif`;
+      const tw = ctx.measureText(pillLabel).width;
+      const pw = tw + Math.round(32 * s);
+      const ph = Math.round(36 * s);
+      const px = w - padX - pw;
+      const py = padY - Math.round(18 * s);
+
+      drawRoundedRect(ctx, px, py, pw, ph, Math.round(8 * s));
+      ctx.fillStyle = 'rgba(11, 17, 30, 0.82)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(249, 115, 22, 0.5)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillText(pillLabel, px + Math.round(16 * s), py + Math.round(24 * s));
+
+      // Bottom Progress Ribbon
+      const barH = Math.round(6 * s);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.fillRect(0, h - barH, w, barH);
+      ctx.fillStyle = '#f97316';
+      ctx.fillRect(0, h - barH, w * (t / DURATION), barH);
+      ctx.restore();
+    }
+
+    // ── SCENE 1 (0.0s – 6.0s): THE BLACKOUT HOOK (RESIDENTIAL SUNSET PHOTO) ──
+    function renderScene1(w, h, lt) {
+      const s = Math.min(w, h) / 1080;
+      const padX = Math.round(w * 0.055);
+
+      // Dramatic grid flicker at 0.6s-1.3s, then golden solar lock-in
+      let brightness = 1.0;
+      if (lt > 0.5 && lt < 1.3) {
+        brightness = (Math.floor(lt * 16) % 2 === 0) ? 0.25 : 0.7;
+      } else if (lt >= 1.3) {
+        brightness = 1.08;
+      }
+
+      const zoom = 1.04 + (lt / 6.0) * 0.10;
+      drawCoverImage(ctx, IMAGES.residential, w, h, zoom, -0.04 + (lt / 6.0) * 0.08, 0, brightness);
+      drawCinemaVignette(ctx, w, h, 0.45, 0.90);
+      drawParticles(ctx, w, h, lt);
+
+      // Animated Golden Solar Energy Arc flowing from Roof to Home
+      if (lt > 1.3) {
+        const arcP = clamp((lt - 1.3) / 1.4, 0, 1);
         ctx.save();
-        ctx.rotate((i * 30 * Math.PI) / 180);
         ctx.beginPath();
-        ctx.moveTo(0, -39);
-        ctx.lineTo(-4, -26);
-        ctx.lineTo(4, -26);
-        ctx.closePath();
-        ctx.fill();
+        const startX = w * 0.62;
+        const startY = h * 0.28;
+        const ctrlX = w * 0.48;
+        const ctrlY = h * 0.14;
+        const endX = w * 0.32;
+        const endY = h * 0.48;
+
+        for (let i = 0; i <= 50 * arcP; i++) {
+          const u = i / 50;
+          const x = (1 - u) * (1 - u) * startX + 2 * (1 - u) * u * ctrlX + u * u * endX;
+          const y = (1 - u) * (1 - u) * startY + 2 * (1 - u) * u * ctrlY + u * u * endY;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = Math.round(5 * s);
+        ctx.shadowColor = '#f97316';
+        ctx.shadowBlur = 18;
+        ctx.stroke();
         ctx.restore();
       }
 
-      // Inner disk
-      ctx.beginPath();
-      ctx.arc(0, 0, 23, 0, Math.PI * 2);
-      ctx.fillStyle = '#0b1120';
+      // Live Status Badge
+      ctx.save();
+      const isSolarLocked = lt >= 1.35;
+      const badgeW = Math.round(440 * s);
+      const badgeH = Math.round(56 * s);
+      const badgeY = Math.round(h * 0.52);
+
+      drawRoundedRect(ctx, padX, badgeY, badgeW, badgeH, Math.round(10 * s));
+      ctx.fillStyle = isSolarLocked ? 'rgba(16, 185, 129, 0.22)' : 'rgba(239, 68, 68, 0.28)';
       ctx.fill();
-      ctx.strokeStyle = '#f97316';
-      ctx.lineWidth = 2.8;
+      ctx.strokeStyle = isSolarLocked ? '#10b981' : '#ef4444';
+      ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Pulse wave
+      ctx.font = `800 ${Math.round(21 * s)}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillStyle = isSolarLocked ? '#34d399' : '#fca5a5';
+      ctx.fillText(
+        isSolarLocked ? '● SOLAR PULSE LOCKED • 0ms SWITCHOVER' : '▲ 7:15 PM UTILITY GRID BLACKOUT',
+        padX + Math.round(20 * s),
+        badgeY + Math.round(35 * s)
+      );
+
+      // Kinetic Hero Headline
+      const textP = easeOutCubic(lt / 0.9);
+      ctx.globalAlpha = textP;
+      ctx.font = `900 ${Math.round((w > h ? 76 : 56) * s)}px Outfit, sans-serif`;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('When the street goes dark,', padX, Math.round(h * 0.67));
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillText('your home stays unstoppable.', padX, Math.round(h * 0.76));
+
+      ctx.font = `600 ${Math.round(25 * s)}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText(
+        'Precision solar & battery sizing before you spend a single dollar.',
+        padX,
+        Math.round(h * 0.83)
+      );
+      ctx.restore();
+    }
+
+    // ── SCENE 2 (6.0s – 12.5s): STOP GUESSING YOUR INVERTER (INSTALLERS + TABLET HUD) ──
+    function renderScene2(w, h, lt) {
+      const s = Math.min(w, h) / 1080;
+      const padX = Math.round(w * 0.055);
+
+      const zoom = 1.12 - (lt / 6.5) * 0.09;
+      drawCoverImage(ctx, IMAGES.installers, w, h, zoom, 0.03 - (lt / 6.5) * 0.06, 0, 0.92);
+      drawCinemaVignette(ctx, w, h, 0.55, 0.92);
+
+      ctx.save();
+      ctx.font = `800 ${Math.round((w > h ? 64 : 48) * s)}px Outfit, sans-serif`;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('Stop guessing your inverter size.', padX, Math.round(h * 0.21));
+
+      ctx.font = `600 ${Math.round(24 * s)}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillText('AC Compressor + Borehole Pump = 2.5× Motor Surge Spike.', padX, Math.round(h * 0.27));
+
+      // Floating Interactive Load Audit Cards
+      const appliances = [
+        { title: '1.5 HP Split Air Conditioner', tag: 'HVAC LOAD', watts: '1,100W Cont.', surge: '2,750W Surge', color: '#f97316' },
+        { title: 'Submersible Borehole Pump', tag: 'MOTOR SURGE', watts: '750W Cont.', surge: '1,875W Surge', color: '#fbbf24' },
+        { title: 'Chest Freezer + Home Office', tag: 'ESSENTIAL CIRCUIT', watts: '625W Cont.', surge: '1,150W Surge', color: '#10b981' }
+      ];
+
+      const cardW = w > h ? Math.round((w - padX * 2 - 40 * s) / 3) : w - padX * 2;
+      const cardH = Math.round((w > h ? 220 : 145) * s);
+      const startY = Math.round(h * 0.35);
+
+      appliances.forEach((app, i) => {
+        const p = easeOutBack(clamp((lt - i * 0.4) / 0.75, 0, 1));
+        if (p <= 0) return;
+
+        const cx = w > h ? padX + i * (cardW + Math.round(20 * s)) : padX;
+        const cy = w > h ? startY + (1 - p) * 40 : startY + i * (cardH + Math.round(14 * s));
+
+        ctx.save();
+        ctx.globalAlpha = clamp(p, 0, 1);
+        drawRoundedRect(ctx, cx, cy, cardW, cardH, Math.round(14 * s));
+        ctx.fillStyle = 'rgba(11, 17, 30, 0.88)';
+        ctx.fill();
+        ctx.strokeStyle = app.color;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.font = `800 ${Math.round(15 * s)}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillStyle = app.color;
+        ctx.fillText(app.tag, cx + Math.round(22 * s), cy + Math.round(34 * s));
+
+        ctx.font = `800 ${Math.round(24 * s)}px Outfit, sans-serif`;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(app.title, cx + Math.round(22 * s), cy + Math.round(70 * s));
+
+        ctx.font = `700 ${Math.round(20 * s)}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillText(`${app.watts}   •   ${app.surge}`, cx + Math.round(22 * s), cy + Math.round(115 * s));
+        ctx.restore();
+      });
+
+      // Bottom Recommendation Banner
+      const recP = easeOutCubic(clamp((lt - 1.5) / 0.8, 0, 1));
+      if (recP > 0) {
+        const barY = Math.round(h * 0.76);
+        const barH = Math.round(104 * s);
+        ctx.globalAlpha = recP;
+        drawRoundedRect(ctx, padX, barY, w - padX * 2, barH, Math.round(14 * s));
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.94)';
+        ctx.fill();
+
+        ctx.font = `900 ${Math.round((w > h ? 30 : 23) * s)}px Outfit, sans-serif`;
+        ctx.fillStyle = '#05080f';
+        const specText = w > h
+          ? 'VERIFIED MATCH: 5.0 kW Hybrid Inverter (9.0 kW Surge)  +  13 × 400W Solar Array'
+          : 'MATCH: 5.0 kW Inverter + 5.2 kW Solar Array';
+        ctx.fillText(specText, padX + Math.round(28 * s), barY + Math.round(62 * s));
+      }
+      ctx.restore();
+    }
+
+    // ── SCENE 3 (12.5s – 19.0s): 19.2 HOURS OVERNIGHT BACKUP (BATTERY ROOM PHOTO) ──
+    function renderScene3(w, h, lt) {
+      const s = Math.min(w, h) / 1080;
+      const padX = Math.round(w * 0.055);
+
+      const zoom = 1.03 + (lt / 6.5) * 0.09;
+      drawCoverImage(ctx, IMAGES.storage, w, h, zoom, -0.02, 0, 0.95);
+      drawCinemaVignette(ctx, w, h, 0.5, 0.9);
+      drawParticles(ctx, w, h, lt + 10);
+
+      ctx.save();
+      ctx.font = `900 ${Math.round((w > h ? 64 : 46) * s)}px Outfit, sans-serif`;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('Will your battery survive till 6 AM?', padX, Math.round(h * 0.21));
+
+      // Circular Glowing Battery Autonomy Gauge + Comparison Panel
+      const panelW = w > h ? Math.round(w * 0.52) : w - padX * 2;
+      const panelH = Math.round(h * 0.52);
+      const panelX = padX;
+      const panelY = Math.round(h * 0.30);
+
+      drawRoundedRect(ctx, panelX, panelY, panelW, panelH, Math.round(18 * s));
+      ctx.fillStyle = 'rgba(8, 13, 24, 0.86)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.6)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Animated Hours Counter (from 4.8h unmanaged to 19.2h Critical Shield)
+      const countP = easeOutCubic(clamp(lt / 2.4, 0, 1));
+      const hours = (4.8 + countP * 14.4).toFixed(1);
+
+      // Radial Ring inside panel
+      const ringCx = panelX + Math.round(150 * s);
+      const ringCy = panelY + Math.round(panelH * 0.5);
+      const ringR = Math.round(96 * s);
+
       ctx.beginPath();
-      ctx.moveTo(-22, 0);
-      ctx.lineTo(-10, 0);
-      ctx.lineTo(-5, -16);
-      ctx.lineTo(1, 14);
-      ctx.lineTo(6, -8);
-      ctx.lineTo(10, 0);
-      ctx.lineTo(22, 0);
-      ctx.strokeStyle = '#fde047';
-      ctx.lineWidth = 3.2;
-      ctx.lineJoin = 'round';
+      ctx.arc(ringCx, ringCy, ringR, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+      ctx.lineWidth = Math.round(14 * s);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(ringCx, ringCy, ringR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (0.25 + countP * 0.68));
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = Math.round(14 * s);
       ctx.lineCap = 'round';
       ctx.stroke();
 
-      ctx.restore();
-    }
-
-    function renderAct1(w, h, localT) {
-      // 0.0s to 5.5s: The Surge Fault
-      const padX = Math.round(w * 0.06);
-      const scale = Math.min(w, h) / 1080;
-      const p1 = easeOutCubic(localT / 1.0);
-      const isFault = localT > 2.1;
-
-      ctx.save();
-      ctx.font = `600 ${Math.round(22 * scale)}px "JetBrains Mono", monospace`;
-      ctx.fillStyle = isFault ? '#ef4444' : '#f97316';
-      ctx.fillText(
-        isFault ? 'FAULT DETECTED // INVERTER OVERLOAD TRIP' : '19:14 WATTMETER TELEMETRY // GRID OFFLINE',
-        padX,
-        Math.round(h * 0.22)
-      );
-
-      ctx.font = `800 ${Math.round((w > h ? 68 : 52) * scale)}px Inter, sans-serif`;
-      ctx.fillStyle = '#f8fafc';
-      ctx.globalAlpha = p1;
-      ctx.fillText('Most solar installs fail', padX, Math.round(h * 0.32));
-      ctx.fillText('in the sizing math.', padX, Math.round(h * 0.40));
-
-      // Oscilloscope box
-      const boxY = Math.round(h * 0.48);
-      const boxH = Math.round(h * 0.28);
-      const boxW = w - padX * 2;
-      ctx.fillStyle = '#0f1623';
-      ctx.strokeStyle = isFault ? '#ef4444' : '#1e293b';
-      ctx.lineWidth = 2;
-      ctx.fillRect(padX, boxY, boxW, boxH);
-      ctx.strokeRect(padX, boxY, boxW, boxH);
-
-      // Draw live waveform
-      ctx.beginPath();
-      const waveProgress = clamp(localT / 4.2, 0, 1);
-      const steps = 180;
-      for (let i = 0; i <= steps * waveProgress; i++) {
-        const ratio = i / steps;
-        const x = padX + ratio * boxW;
-        let y = boxY + boxH * 0.55;
-        if (ratio < 0.48) {
-          y += Math.sin(ratio * 45) * (boxH * 0.12);
-        } else if (ratio >= 0.48 && ratio < 0.62) {
-          // Surge spike
-          const spike = Math.sin((ratio - 0.48) * 90) * (boxH * 0.42);
-          y -= Math.abs(spike);
-        } else {
-          // Flatline trip
-          y = boxY + boxH * 0.72;
-        }
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = isFault ? '#ef4444' : '#f97316';
-      ctx.lineWidth = Math.round(4 * scale);
-      ctx.stroke();
-
-      // Readout inside box
-      const watts = localT < 2.0 ? Math.round(1420 + localT * 120) : localT < 2.5 ? 3850 : 0;
-      ctx.font = `700 ${Math.round(32 * scale)}px "JetBrains Mono", monospace`;
-      ctx.fillStyle = isFault ? '#ef4444' : '#f8fafc';
-      ctx.fillText(
-        isFault ? `PEAK INRUSH: 3,850W  [3.5 kVA INVERTER TRIPPED]` : `ACTIVE LOAD: ${watts}W`,
-        padX + Math.round(28 * scale),
-        boxY + Math.round(48 * scale)
-      );
-
-      ctx.font = `500 ${Math.round(24 * scale)}px Inter, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.font = `900 ${Math.round(44 * s)}px Outfit, sans-serif`;
+      ctx.fillStyle = '#10b981';
+      ctx.fillText(`${hours}h`, ringCx, ringCy + Math.round(12 * s));
+      ctx.font = `700 ${Math.round(14 * s)}px "Plus Jakarta Sans", sans-serif`;
       ctx.fillStyle = '#94a3b8';
-      ctx.fillText(
-        'A 1.5 HP compressor + borehole pump draws 2.5x starting surge. Guessing costs thousands.',
-        padX,
-        boxY + boxH + Math.round(54 * scale)
-      );
-      ctx.restore();
-    }
+      ctx.fillText('BACKUP', ringCx, ringCy + Math.round(36 * s));
+      ctx.textAlign = 'left';
 
-    function renderAct2(w, h, localT) {
-      // 5.5s to 12.5s (7.0s duration): Appliance-Level Sizing
-      const padX = Math.round(w * 0.06);
-      const scale = Math.min(w, h) / 1080;
-      const p = easeOutCubic(localT / 1.2);
-
-      ctx.save();
-      ctx.font = `600 ${Math.round(20 * scale)}px "JetBrains Mono", monospace`;
-      ctx.fillStyle = '#f97316';
-      ctx.fillText('STEP 01 // APPLIANCE-LEVEL LOAD & SURGE ENGINE', padX, Math.round(h * 0.19));
-
-      ctx.font = `800 ${Math.round((w > h ? 54 : 42) * scale)}px Inter, sans-serif`;
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillText('Model every watt before you buy.', padX, Math.round(h * 0.27));
-
-      const rows = [
-        { name: 'Inverter Split AC (1.5 HP)', cat: 'HVAC', watts: '1,100W', hrs: '6.0h', kwh: '6.60 kWh', crit: false },
-        { name: 'Submersible Borehole Pump', cat: 'MOTOR SURGE', watts: '750W (1,875W peak)', hrs: '1.0h', kwh: '0.75 kWh', crit: false },
-        { name: 'Chest Deep Freezer + Fridge', cat: 'CRITICAL', watts: '330W', hrs: '20.0h', kwh: '6.60 kWh', crit: true },
-        { name: 'LED Lighting & Workstations', cat: 'CRITICAL', watts: '295W', hrs: '8.0h', kwh: '2.36 kWh', crit: true }
-      ];
-
-      const tableTop = Math.round(h * 0.34);
-      const rowH = Math.round(h * 0.095);
-      const tableW = w - padX * 2;
-
-      rows.forEach((r, idx) => {
-        const rowAppear = clamp((localT - idx * 0.45) / 0.7, 0, 1);
-        if (rowAppear <= 0) return;
-        const y = tableTop + idx * (rowH + Math.round(12 * scale));
-
-        ctx.globalAlpha = easeOutCubic(rowAppear);
-        ctx.fillStyle = '#0f1623';
-        ctx.strokeStyle = r.crit ? 'rgba(16, 185, 129, 0.45)' : '#1e293b';
-        ctx.lineWidth = 1.5;
-        ctx.fillRect(padX, y, tableW, rowH);
-        ctx.strokeRect(padX, y, tableW, rowH);
-
-        ctx.font = `700 ${Math.round(24 * scale)}px Inter, sans-serif`;
-        ctx.fillStyle = '#f8fafc';
-        ctx.fillText(r.name, padX + Math.round(24 * scale), y + rowH * 0.60);
-
-        if (w > h) {
-          ctx.font = `600 ${Math.round(17 * scale)}px "JetBrains Mono", monospace`;
-          ctx.fillStyle = r.crit ? '#10b981' : '#94a3b8';
-          ctx.fillText(r.cat, padX + tableW * 0.42, y + rowH * 0.60);
-
-          ctx.fillStyle = '#cbd5e1';
-          ctx.fillText(r.watts, padX + tableW * 0.60, y + rowH * 0.60);
-        }
-
-        ctx.font = `700 ${Math.round(22 * scale)}px "JetBrains Mono", monospace`;
-        ctx.fillStyle = '#f97316';
-        ctx.textAlign = 'right';
-        ctx.fillText(r.kwh, padX + tableW - Math.round(24 * scale), y + rowH * 0.60);
-        ctx.textAlign = 'left';
-      });
-
-      // Summary Output Strip
-      const sumP = clamp((localT - 2.0) / 1.0, 0, 1);
-      if (sumP > 0) {
-        ctx.globalAlpha = easeOutCubic(sumP);
-        const barY = Math.round(h * 0.79);
-        const barH = Math.round(h * 0.11);
-        ctx.fillStyle = '#161f30';
-        ctx.strokeStyle = '#f97316';
-        ctx.lineWidth = 2;
-        ctx.fillRect(padX, barY, tableW, barH);
-        ctx.strokeRect(padX, barY, tableW, barH);
-
-        ctx.font = `700 ${Math.round(24 * scale)}px "JetBrains Mono", monospace`;
-        ctx.fillStyle = '#f8fafc';
-        const summaryText = w > h
-          ? 'DAILY LOAD: 16.31 kWh   |   ARRAY: 5.2 kW (13 × 400W)   |   INVERTER: 5.0 kW (9.0 kW SURGE)'
-          : '16.3 kWh/day  •  5.2 kW Solar  •  5.0 kW Inverter';
-        ctx.fillText(summaryText, padX + Math.round(24 * scale), barY + barH * 0.62);
-      }
-      ctx.restore();
-    }
-
-    function renderAct3(w, h, localT) {
-      // 12.5s to 19.0s (6.5s duration): Blackout Lifeline Simulation
-      const padX = Math.round(w * 0.06);
-      const scale = Math.min(w, h) / 1080;
-      const boxW = w - padX * 2;
-
-      ctx.save();
-      ctx.font = `600 ${Math.round(20 * scale)}px "JetBrains Mono", monospace`;
+      const textX = panelX + Math.round(285 * s);
+      ctx.font = `800 ${Math.round(18 * s)}px "Plus Jakarta Sans", sans-serif`;
       ctx.fillStyle = '#10b981';
-      ctx.fillText('STEP 02 // LIVE BLACKOUT LIFELINE STRESS-TEST', padX, Math.round(h * 0.19));
+      ctx.fillText('SMART CRITICAL SHIELD ACTIVE', textX, panelY + Math.round(78 * s));
 
-      ctx.font = `800 ${Math.round((w > h ? 54 : 42) * scale)}px Inter, sans-serif`;
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillText('Know how long your battery lasts at night.', padX, Math.round(h * 0.27));
+      ctx.font = `900 ${Math.round((w > h ? 46 : 34) * s)}px Outfit, sans-serif`;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('19.2 Hours Autonomy', textX, panelY + Math.round(132 * s));
 
-      // Two comparison cards: Unmanaged vs Critical Load Shield
-      const cardY = Math.round(h * 0.35);
-      const cardH = Math.round(h * 0.44);
-      const gap = Math.round(28 * scale);
-      const colW = w > h ? (boxW - gap) / 2 : boxW;
-      const colH = w > h ? cardH : Math.round(cardH * 0.48);
-
-      // Card 1: Unmanaged All-House Load
-      ctx.fillStyle = '#0f1623';
-      ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = 2;
-      ctx.fillRect(padX, cardY, colW, colH);
-      ctx.strokeRect(padX, cardY, colW, colH);
-
-      ctx.font = `700 ${Math.round(20 * scale)}px "JetBrains Mono", monospace`;
-      ctx.fillStyle = '#ef4444';
-      ctx.fillText('UNMANAGED BACKUP (ALL LOADS ON)', padX + Math.round(28 * scale), cardY + Math.round(48 * scale));
-
-      ctx.font = `800 ${Math.round(64 * scale)}px "JetBrains Mono", monospace`;
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillText('4.8 Hours', padX + Math.round(28 * scale), cardY + Math.round(130 * scale));
-
-      ctx.font = `500 ${Math.round(21 * scale)}px Inter, sans-serif`;
-      ctx.fillStyle = '#94a3b8';
-      ctx.fillText('2,475W continuous draw drains 13.5 kWh before 12:00 AM.', padX + Math.round(28 * scale), cardY + Math.round(180 * scale));
-
-      // Card 2: Solar Pulse Critical Shield Active
-      const c2X = w > h ? padX + colW + gap : padX;
-      const c2Y = w > h ? cardY : cardY + colH + gap;
-      const appear2 = easeOutCubic(clamp((localT - 0.8) / 1.0, 0, 1));
-      ctx.globalAlpha = appear2;
-      ctx.fillStyle = '#0f1623';
-      ctx.strokeStyle = '#10b981';
-      ctx.lineWidth = 2;
-      ctx.fillRect(c2X, c2Y, colW, colH);
-      ctx.strokeRect(c2X, c2Y, colW, colH);
-
-      ctx.font = `700 ${Math.round(20 * scale)}px "JetBrains Mono", monospace`;
-      ctx.fillStyle = '#10b981';
-      ctx.fillText('CRITICAL SHIELD ACTIVE (625W ESSENTIAL)', c2X + Math.round(28 * scale), c2Y + Math.round(48 * scale));
-
-      const hoursVal = (4.8 + easeOutCubic(clamp((localT - 1.0) / 2.2, 0, 1)) * 14.4).toFixed(1);
-      ctx.font = `800 ${Math.round(64 * scale)}px "JetBrains Mono", monospace`;
-      ctx.fillStyle = '#10b981';
-      ctx.fillText(`${hoursVal} Hours`, c2X + Math.round(28 * scale), c2Y + Math.round(130 * scale));
-
-      ctx.font = `500 ${Math.round(21 * scale)}px Inter, sans-serif`;
+      ctx.font = `600 ${Math.round(21 * s)}px "Plus Jakarta Sans", sans-serif`;
       ctx.fillStyle = '#cbd5e1';
-      ctx.fillText('Full overnight autonomy on 1× 13.5 kWh LiFePO4 bank.', c2X + Math.round(28 * scale), c2Y + Math.round(180 * scale));
+      ctx.fillText('13.5 kWh LiFePO4 Bank  •  80% DoD Safe Limit', textX, panelY + Math.round(176 * s));
+
+      ctx.fillStyle = '#f87171';
+      ctx.fillText('[-] Unmanaged Whole-House Load: Dies in 4.8 hrs', textX, panelY + Math.round(226 * s));
+
+      ctx.fillStyle = '#34d399';
+      ctx.fillText('[+] Solar Pulse Critical Split: Runs all night till sunrise', textX, panelY + Math.round(264 * s));
       ctx.restore();
     }
 
-    function renderAct4(w, h, localT) {
-      // 19.0s to 25.0s (6.0s duration): 25-Year Cashflow Proof
-      const padX = Math.round(w * 0.06);
-      const scale = Math.min(w, h) / 1080;
-      const boxW = w - padX * 2;
+    // ── SCENE 4 (19.0s – 25.0s): 25-YEAR COMPOUNDING PAYBACK (AERIAL SOLAR ARRAY) ──
+    function renderScene4(w, h, lt) {
+      const s = Math.min(w, h) / 1080;
+      const padX = Math.round(w * 0.055);
+
+      const zoom = 1.02 + (lt / 6.0) * 0.10;
+      drawCoverImage(ctx, IMAGES.commercial, w, h, zoom, 0, -0.03 + (lt / 6.0) * 0.06, 0.88);
+      drawCinemaVignette(ctx, w, h, 0.55, 0.92);
 
       ctx.save();
-      ctx.font = `600 ${Math.round(20 * scale)}px "JetBrains Mono", monospace`;
-      ctx.fillStyle = '#f97316';
-      ctx.fillText('STEP 03 // 25-YEAR COMPOUNDING CASHFLOW & PAYBACK', padX, Math.round(h * 0.19));
+      ctx.font = `900 ${Math.round((w > h ? 64 : 46) * s)}px Outfit, sans-serif`;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('Turn fuel & utility bills into wealth.', padX, Math.round(h * 0.20));
 
-      ctx.font = `800 ${Math.round((w > h ? 54 : 40) * scale)}px Inter, sans-serif`;
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillText('Break-even in 3.4 years. Proven on the curve.', padX, Math.round(h * 0.27));
+      // Animated Cashflow Chart Card
+      const cardX = padX;
+      const cardY = Math.round(h * 0.27);
+      const cardW = w - padX * 2;
+      const cardH = Math.round(h * 0.56);
 
-      const chartY = Math.round(h * 0.34);
-      const chartH = Math.round(h * 0.46);
-      ctx.fillStyle = '#0f1623';
-      ctx.strokeStyle = '#1e293b';
-      ctx.lineWidth = 1.5;
-      ctx.fillRect(padX, chartY, boxW, chartH);
-      ctx.strokeRect(padX, chartY, boxW, chartH);
+      drawRoundedRect(ctx, cardX, cardY, cardW, cardH, Math.round(18 * s));
+      ctx.fillStyle = 'rgba(8, 13, 24, 0.88)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
 
-      const drawP = easeInOutCubic(clamp(localT / 3.2, 0, 1));
-      const innerX = padX + Math.round(40 * scale);
-      const innerW = boxW - Math.round(80 * scale);
-      const baseY = chartY + chartH - Math.round(44 * scale);
-      const topY = chartY + Math.round(48 * scale);
+      const drawP = easeOutCubic(clamp(lt / 2.8, 0, 1));
+      const plotX = cardX + Math.round(48 * s);
+      const plotW = cardW - Math.round(96 * s);
+      const plotBottom = cardY + cardH - Math.round(52 * s);
+      const plotTop = cardY + Math.round(120 * s);
 
-      // Red curve: Utility + Diesel Generator cumulative cost
+      // Generator + Grid Bleed Curve (Red)
       ctx.beginPath();
-      const maxPts = 50;
-      for (let i = 0; i <= maxPts * drawP; i++) {
-        const r = i / maxPts;
-        const x = innerX + r * innerW;
-        const y = baseY - Math.pow(r, 1.45) * (baseY - topY);
+      const pts = 60;
+      for (let i = 0; i <= pts * drawP; i++) {
+        const r = i / pts;
+        const x = plotX + r * plotW;
+        const y = plotBottom - Math.pow(r, 1.35) * (plotBottom - plotTop) * 0.55;
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
       ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = Math.round(4 * scale);
+      ctx.lineWidth = Math.round(5 * s);
       ctx.stroke();
 
-      // Green curve: Solar Pulse Sized System
+      // Solar Pulse Cumulative Return Curve (Emerald Green)
       ctx.beginPath();
-      for (let i = 0; i <= maxPts * drawP; i++) {
-        const r = i / maxPts;
-        const x = innerX + r * innerW;
-        const y = (baseY - (baseY - topY) * 0.22) - r * (baseY - topY) * 0.12;
+      for (let i = 0; i <= pts * drawP; i++) {
+        const r = i / pts;
+        const x = plotX + r * plotW;
+        const y = plotBottom - Math.pow(r, 1.65) * (plotBottom - plotTop);
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
       ctx.strokeStyle = '#10b981';
-      ctx.lineWidth = Math.round(4 * scale);
+      ctx.lineWidth = Math.round(6 * s);
       ctx.stroke();
 
-      // Legend & Net Savings Summary
-      ctx.font = `700 ${Math.round(24 * scale)}px "Plus Jakarta Sans", sans-serif`;
-      ctx.fillStyle = '#ef4444';
-      ctx.fillText('GRID + GENERATOR: -$68,400', innerX, chartY + Math.round(48 * scale));
-
+      // Animated Savings Counter
+      const netVal = Math.round(drawP * 49200).toLocaleString();
+      ctx.font = `900 ${Math.round((w > h ? 54 : 38) * s)}px Outfit, sans-serif`;
       ctx.fillStyle = '#10b981';
-      ctx.fillText('SOLAR PULSE NET SAVINGS: +$49,200 (25-YR)', innerX, chartY + Math.round(86 * scale));
+      ctx.fillText(`+$${netVal} Net 25-Yr Savings`, plotX, cardY + Math.round(74 * s));
+
+      ctx.font = `700 ${Math.round(22 * s)}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillText('Break-Even Payback: Year 3.4   •   25-Year IRR: 28.4%', plotX, cardY + Math.round(112 * s));
       ctx.restore();
     }
 
-    function renderAct5(w, h, localT) {
-      // 25.0s to 30.0s (5.0s duration): End Slate
-      const scale = Math.min(w, h) / 1080;
-      const p = easeOutCubic(clamp(localT / 1.0, 0, 1));
+    // ── SCENE 5 (25.0s – 30.0s): MULTI-DEVICE SHOWCASE & CALL TO ACTION ──
+    function renderScene5(w, h, lt) {
+      const s = Math.min(w, h) / 1080;
+      const padX = Math.round(w * 0.055);
+
+      const zoom = 1.02 + (lt / 5.0) * 0.06;
+      drawCoverImage(ctx, IMAGES.hero, w, h, zoom, 0, 0, 0.72);
+      drawCinemaVignette(ctx, w, h, 0.65, 0.94);
+      drawParticles(ctx, w, h, lt + 20);
+
+      const p = easeOutCubic(clamp(lt / 0.9, 0, 1));
       const cx = w / 2;
-      const cy = h * 0.36;
 
       ctx.save();
       ctx.globalAlpha = p;
-      drawSolarEmblem(cx, cy, Math.round(76 * scale));
+      drawSunPulseLogo(ctx, cx, Math.round(h * 0.28), Math.round(68 * s));
 
       ctx.textAlign = 'center';
-      ctx.font = `800 ${Math.round((w > h ? 72 : 54) * scale)}px "Plus Jakarta Sans", sans-serif`;
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillText('Size the load. Prove the payback.', cx, Math.round(h * 0.56));
+      ctx.font = `900 ${Math.round((w > h ? 78 : 54) * s)}px Outfit, sans-serif`;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('Own the Sun. Prove the ROI.', cx, Math.round(h * 0.47));
 
-      ctx.font = `500 ${Math.round(26 * scale)}px "Plus Jakarta Sans", sans-serif`;
-      ctx.fillStyle = '#94a3b8';
-      ctx.fillText('Appliance Load Calculator  •  Blackout Simulator  •  25-Year ROI', cx, Math.round(h * 0.63));
+      ctx.font = `600 ${Math.round(26 * s)}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText('Appliance Load Calculator  •  Blackout Simulator  •  25-Year Financial Model', cx, Math.round(h * 0.55));
 
-      // Solid CTA box
-      const btnW = Math.round(520 * scale);
-      const btnH = Math.round(68 * scale);
+      // High-Impact CTA Button
+      const btnW = Math.round(580 * s);
+      const btnH = Math.round(78 * s);
       const btnX = cx - btnW / 2;
-      const btnY = Math.round(h * 0.70);
-      ctx.fillStyle = '#f97316';
-      ctx.fillRect(btnX, btnY, btnW, btnH);
+      const btnY = Math.round(h * 0.64);
 
-      ctx.font = `700 ${Math.round(26 * scale)}px "Plus Jakarta Sans", sans-serif`;
-      ctx.fillStyle = '#070b13';
-      ctx.fillText('solar-pulse1.web.app', cx, btnY + Math.round(43 * scale));
+      drawRoundedRect(ctx, btnX, btnY, btnW, btnH, Math.round(14 * s));
+      ctx.fillStyle = '#f97316';
+      ctx.fill();
+
+      ctx.font = `900 ${Math.round(30 * s)}px Outfit, sans-serif`;
+      ctx.fillStyle = '#05080f';
+      ctx.fillText('LAUNCH FREE → solar-pulse1.web.app', cx, btnY + Math.round(50 * s));
       ctx.restore();
     }
 
     function renderFrame(t) {
       const w = canvas.width;
       const h = canvas.height;
-      drawGridBackground(w, h);
 
-      let actIndex = 0;
-      let actLabel = 'ACT I // SURGE FAULT';
-      if (t < 5.5) {
-        actIndex = 0;
-        actLabel = 'ACT I // SURGE FAULT';
-        renderAct1(w, h, t);
+      let sceneIdx = 0;
+      let pillLabel = '01 / BLACKOUT SHIELD';
+      if (t < 6.0) {
+        sceneIdx = 0;
+        pillLabel = '01 / BLACKOUT SHIELD';
+        renderScene1(w, h, t);
       } else if (t < 12.5) {
-        actIndex = 1;
-        actLabel = 'ACT II // APPLIANCE SIZING';
-        renderAct2(w, h, t - 5.5);
+        sceneIdx = 1;
+        pillLabel = '02 / SURGE SIZING ENGINE';
+        renderScene2(w, h, t - 6.0);
       } else if (t < 19.0) {
-        actIndex = 2;
-        actLabel = 'ACT III // BLACKOUT LIFELINE';
-        renderAct3(w, h, t - 12.5);
+        sceneIdx = 2;
+        pillLabel = '03 / 19.2H NIGHT AUTONOMY';
+        renderScene3(w, h, t - 12.5);
       } else if (t < 25.0) {
-        actIndex = 3;
-        actLabel = 'ACT IV // 25-YEAR ROI';
-        renderAct4(w, h, t - 19.0);
+        sceneIdx = 3;
+        pillLabel = '04 / 25-YEAR ROI PROOF';
+        renderScene4(w, h, t - 19.0);
       } else {
-        actIndex = 4;
-        actLabel = 'ACT V // SOLAR PULSE';
-        renderAct5(w, h, t - 25.0);
+        sceneIdx = 4;
+        pillLabel = '05 / SOLAR PULSE';
+        renderScene5(w, h, t - 25.0);
       }
 
-      drawTopHud(w, h, t, actLabel);
+      drawTopBrandBar(w, h, t, pillLabel);
 
-      if (isPlaying && actIndex !== lastCueIndex) {
-        lastCueIndex = actIndex;
-        triggerAudioCue(actIndex);
+      // Trigger 118 BPM Beat Step (3.933 half-beats per second)
+      if (isPlaying) {
+        const beatIdx = Math.floor(t * (118 / 60) * 2);
+        if (beatIdx !== lastBeatIndex) {
+          lastBeatIndex = beatIdx;
+          playBeatStep(beatIdx, sceneIdx);
+        }
+        if (sceneIdx !== lastSpokenScene) {
+          lastSpokenScene = sceneIdx;
+          triggerVoiceoverForScene(sceneIdx);
+        }
       }
 
-      sceneItems.forEach((btn, idx) => {
-        btn.classList.toggle('active', idx === actIndex);
+      cutButtons.forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === sceneIdx);
       });
 
-      scrubber.value = t.toFixed(2);
-      timecodeDisplay.textContent = `00:${String(Math.floor(t)).padStart(2, '0')}.${Math.floor((t % 1) * 10)} / 00:30.0`;
+      timelineRange.value = t.toFixed(2);
+      tcReadout.textContent = `00:${String(Math.floor(t)).padStart(2, '0')}.${Math.floor((t % 1) * 10)} / 00:30.0`;
     }
 
-    function tick(nowTs) {
+    function loop(ts) {
       if (!isPlaying) return;
-      if (!lastFrameTs) lastFrameTs = nowTs;
-      const dt = (nowTs - lastFrameTs) / 1000;
-      lastFrameTs = nowTs;
+      if (!lastTimestamp) lastTimestamp = ts;
+      const dt = (ts - lastTimestamp) / 1000;
+      lastTimestamp = ts;
 
       currentTime += dt;
       if (currentTime >= DURATION) {
-        currentTime = DURATION;
-        renderFrame(currentTime);
-        isPlaying = false;
-        playPauseBtn.textContent = 'Replay Commercial';
-        if (activeRecorder && activeRecorder.state === 'recording') {
-          activeRecorder.stop();
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+          currentTime = DURATION;
+          renderFrame(currentTime);
+          isPlaying = false;
+          playBtn.textContent = 'Play Film';
+          mediaRecorder.stop();
+          return;
         }
-        return;
+        // Loop continuously in preview mode
+        currentTime = 0;
+        lastSpokenScene = -1;
       }
 
       renderFrame(currentTime);
-      requestAnimationFrame(tick);
+      requestAnimationFrame(loop);
     }
 
-    function togglePlay() {
+    function togglePlayback() {
+      userInteractedAudio = true;
+      soundBadgeBtn.style.display = 'none';
       if (isPlaying) {
         isPlaying = false;
-        playPauseBtn.textContent = 'Resume Commercial';
+        playBtn.textContent = 'Play Film';
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       } else {
         if (currentTime >= DURATION) currentTime = 0;
-        lastCueIndex = -1;
         isPlaying = true;
-        lastFrameTs = 0;
-        playPauseBtn.textContent = 'Pause';
-        requestAnimationFrame(tick);
+        lastTimestamp = 0;
+        lastSpokenScene = -1;
+        playBtn.textContent = 'Pause Film';
+        requestAnimationFrame(loop);
       }
     }
 
-    function restartAd() {
+    function restartFilm() {
+      userInteractedAudio = true;
+      soundBadgeBtn.style.display = 'none';
       currentTime = 0;
-      lastCueIndex = -1;
+      lastBeatIndex = -1;
+      lastSpokenScene = -1;
       isPlaying = true;
-      lastFrameTs = 0;
-      playPauseBtn.textContent = 'Pause';
-      requestAnimationFrame(tick);
+      lastTimestamp = 0;
+      playBtn.textContent = 'Pause Film';
+      requestAnimationFrame(loop);
     }
 
-    function jumpToTime(sec) {
+    function seekTo(sec) {
+      userInteractedAudio = true;
+      soundBadgeBtn.style.display = 'none';
       currentTime = clamp(sec, 0, DURATION);
-      lastCueIndex = -1;
+      lastSpokenScene = -1;
       renderFrame(currentTime);
     }
 
-    function toggleAudio() {
-      soundEnabled = !soundEnabled;
-      audioBtn.textContent = `Sound: ${soundEnabled ? 'On' : 'Muted'}`;
+    function toggleSound() {
+      userInteractedAudio = true;
+      soundBadgeBtn.style.display = 'none';
+      audioEnabled = !audioEnabled;
+      muteBtn.textContent = `Audio: ${audioEnabled ? 'On' : 'Muted'}`;
     }
 
-    scrubber.addEventListener('input', (e) => {
+    function toggleVoiceover() {
+      userInteractedAudio = true;
+      soundBadgeBtn.style.display = 'none';
+      voiceoverEnabled = !voiceoverEnabled;
+      voBtn.textContent = `Voiceover: ${voiceoverEnabled ? 'On' : 'Off'}`;
+      if (!voiceoverEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    timelineRange.addEventListener('input', (e) => {
       currentTime = parseFloat(e.target.value) || 0;
       renderFrame(currentTime);
     });
 
-    canvas.addEventListener('click', togglePlay);
+    canvas.addEventListener('click', togglePlayback);
 
-    function exportCommercialVideo() {
+    // ── EXPORT VIDEO (.WEBM) ──
+    function exportWebmVideo() {
       if (typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
-        alert('Your browser does not support direct canvas video recording. Please use Chrome, Edge, or Firefox on desktop.');
+        alert('Please use Chrome, Edge, or Firefox on desktop to record and download the video file.');
         return;
       }
-      if (activeRecorder && activeRecorder.state === 'recording') {
-        activeRecorder.stop();
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
         return;
       }
 
       const stream = canvas.captureStream(60);
-      const mimeTypes = [
-        'video/webm;codecs=vp9',
-        'video/webm;codecs=vp8',
-        'video/webm'
-      ];
+      const mimeTypes = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
       const mimeType = mimeTypes.find((m) => MediaRecorder.isTypeSupported(m)) || '';
       const chunks = [];
 
-      activeRecorder = new MediaRecorder(stream, mimeType ? { mimeType, videoBitsPerSecond: 8_000_000 } : undefined);
-      activeRecorder.ondataavailable = (e) => {
+      mediaRecorder = new MediaRecorder(stream, mimeType ? { mimeType, videoBitsPerSecond: 10_000_000 } : undefined);
+      mediaRecorder.ondataavailable = (e) => {
         if (e.data && e.data.size > 0) chunks.push(e.data);
       };
-      activeRecorder.onstop = () => {
-        exportVideoBtn.classList.remove('recording');
-        exportVideoBtn.textContent = 'Export Video (.webm)';
+      mediaRecorder.onstop = () => {
+        recordBtn.classList.remove('recording');
+        recordBtn.textContent = 'Download Video (.webm)';
         const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `solar-pulse-commercial-${aspect === '16:9' ? '16x9' : '9x16'}.webm`;
+        a.download = `solar-pulse-commercial-${format.replace(':', 'x')}.webm`;
         document.body.appendChild(a);
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
       };
 
-      exportVideoBtn.classList.add('recording');
-      exportVideoBtn.textContent = 'Recording 30s Cut... (Click to Stop Early)';
-      restartAd();
-      activeRecorder.start(200);
+      recordBtn.classList.add('recording');
+      recordBtn.textContent = 'Recording 30s Film... (Click to Stop & Save)';
+      restartFilm();
+      mediaRecorder.start(200);
     }
 
-    function copyAdText(id, btn) {
+    // ── RENDER 3 SOCIAL AD POSTERS (1080×1080) ──
+    function renderAllPosters() {
+      // Poster 1: The Blackout Hook
+      const c1 = document.getElementById('poster1');
+      if (c1) {
+        const pctx = c1.getContext('2d');
+        drawCoverImage(pctx, IMAGES.residential, 1080, 1080, 1.08, 0, 0, 0.95);
+        drawCinemaVignette(pctx, 1080, 1080, 0.45, 0.94);
+
+        drawSunPulseLogo(pctx, 96, 86, 30);
+        pctx.font = '800 32px Outfit, sans-serif';
+        pctx.fillStyle = '#ffffff';
+        pctx.fillText('SOLAR PULSE', 142, 97);
+
+        drawRoundedRect(pctx, 68, 560, 460, 54, 10);
+        pctx.fillStyle = 'rgba(249, 115, 22, 0.24)';
+        pctx.fill();
+        pctx.strokeStyle = '#f97316';
+        pctx.lineWidth = 2;
+        pctx.stroke();
+
+        pctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+        pctx.fillStyle = '#fbbf24';
+        pctx.fillText('STOP GUESSING YOUR SOLAR SIZE', 90, 595);
+
+        pctx.font = '900 72px Outfit, sans-serif';
+        pctx.fillStyle = '#ffffff';
+        pctx.fillText('When the Grid Drops,', 68, 695);
+        pctx.fillStyle = '#f97316';
+        pctx.fillText('Your Home Stays Lit.', 68, 775);
+
+        pctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
+        pctx.fillStyle = '#cbd5e1';
+        pctx.fillText('Size your inverter, battery bank & 25-year payback in 60s.', 68, 838);
+
+        drawRoundedRect(pctx, 68, 890, 944, 110, 16);
+        pctx.fillStyle = '#f97316';
+        pctx.fill();
+        pctx.font = '900 38px Outfit, sans-serif';
+        pctx.fillStyle = '#05080f';
+        pctx.textAlign = 'center';
+        pctx.fillText('RUN FREE AUDIT → solar-pulse1.web.app', 540, 958);
+        pctx.textAlign = 'left';
+      }
+
+      // Poster 2: Battery & Surge Proof
+      const c2 = document.getElementById('poster2');
+      if (c2) {
+        const pctx = c2.getContext('2d');
+        drawCoverImage(pctx, IMAGES.storage, 1080, 1080, 1.05, 0, 0, 0.92);
+        drawCinemaVignette(pctx, 1080, 1080, 0.5, 0.95);
+
+        drawSunPulseLogo(pctx, 96, 86, 30);
+        pctx.font = '800 32px Outfit, sans-serif';
+        pctx.fillStyle = '#ffffff';
+        pctx.fillText('SOLAR PULSE', 142, 97);
+
+        drawRoundedRect(pctx, 68, 540, 520, 54, 10);
+        pctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+        pctx.fill();
+        pctx.strokeStyle = '#10b981';
+        pctx.lineWidth = 2;
+        pctx.stroke();
+
+        pctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+        pctx.fillStyle = '#34d399';
+        pctx.fillText('● LIVE BLACKOUT LIFELINE SIMULATOR', 90, 575);
+
+        pctx.font = '900 70px Outfit, sans-serif';
+        pctx.fillStyle = '#ffffff';
+        pctx.fillText('4.8 Hours vs.', 68, 675);
+        pctx.fillStyle = '#10b981';
+        pctx.fillText('19.2 Hours Backup.', 68, 755);
+
+        pctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
+        pctx.fillStyle = '#cbd5e1';
+        pctx.fillText('See how Smart Critical Shield stretches your LiFePO4 battery.', 68, 825);
+
+        drawRoundedRect(pctx, 68, 890, 944, 110, 16);
+        pctx.fillStyle = '#10b981';
+        pctx.fill();
+        pctx.font = '900 38px Outfit, sans-serif';
+        pctx.fillStyle = '#05080f';
+        pctx.textAlign = 'center';
+        pctx.fillText('TEST YOUR BATTERY → solar-pulse1.web.app', 540, 958);
+        pctx.textAlign = 'left';
+      }
+
+      // Poster 3: Multi-Device 25-Year ROI
+      const c3 = document.getElementById('poster3');
+      if (c3) {
+        const pctx = c3.getContext('2d');
+        drawCoverImage(pctx, IMAGES.hero, 1080, 1080, 1.04, 0, -0.08, 0.88);
+        drawCinemaVignette(pctx, 1080, 1080, 0.45, 0.96);
+
+        drawSunPulseLogo(pctx, 96, 86, 30);
+        pctx.font = '800 32px Outfit, sans-serif';
+        pctx.fillStyle = '#ffffff';
+        pctx.fillText('SOLAR PULSE', 142, 97);
+
+        drawRoundedRect(pctx, 68, 540, 490, 54, 10);
+        pctx.fillStyle = 'rgba(251, 191, 36, 0.2)';
+        pctx.fill();
+        pctx.strokeStyle = '#fbbf24';
+        pctx.lineWidth = 2;
+        pctx.stroke();
+
+        pctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+        pctx.fillStyle = '#fbbf24';
+        pctx.fillText('25-YEAR SOLAR ROI ENGINE', 90, 575);
+
+        pctx.font = '900 70px Outfit, sans-serif';
+        pctx.fillStyle = '#ffffff';
+        pctx.fillText('Break-Even in 3.4 Yrs.', 68, 675);
+        pctx.fillStyle = '#fbbf24';
+        pctx.fillText('+$49,200 Net Savings.', 68, 755);
+
+        pctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
+        pctx.fillStyle = '#cbd5e1';
+        pctx.fillText('Compare solar vs. generator fuel & utility inflation instantly.', 68, 825);
+
+        drawRoundedRect(pctx, 68, 890, 944, 110, 16);
+        pctx.fillStyle = '#fbbf24';
+        pctx.fill();
+        pctx.font = '900 38px Outfit, sans-serif';
+        pctx.fillStyle = '#05080f';
+        pctx.textAlign = 'center';
+        pctx.fillText('CALCULATE YOUR ROI → solar-pulse1.web.app', 540, 958);
+        pctx.textAlign = 'left';
+      }
+    }
+
+    function downloadPoster(canvasId, filename) {
+      const c = document.getElementById(canvasId);
+      if (!c) return;
+      c.toBlob((blob) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }, 'image/png');
+    }
+
+    function copyTextById(id, btn) {
       const el = document.getElementById(id);
       if (!el) return;
       navigator.clipboard.writeText(el.innerText).then(() => {
-        const prev = btn.textContent;
+        const orig = btn.textContent;
         btn.textContent = 'Copied to Clipboard';
-        setTimeout(() => { btn.textContent = prev; }, 2200);
+        setTimeout(() => { btn.textContent = orig; }, 2200);
       });
     }
 
-    // Initial render
+    // Start auto-playing visual film immediately
     renderFrame(0);
+    requestAnimationFrame(loop);
   </script>
 </body>
 </html>
