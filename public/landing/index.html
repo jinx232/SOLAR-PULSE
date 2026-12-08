@@ -266,7 +266,10 @@
 
     .hero-img {
       width: 100%;
+      height: auto;
       max-width: 860px;
+      aspect-ratio: 1376 / 768;
+      object-fit: contain;
       border-radius: var(--radius-lg);
       box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--border);
       margin: 0 auto;
@@ -966,18 +969,11 @@
       }
 
       .hero-visual {
-        transform: none !important;
         max-width: 100%;
       }
 
       .hero-visual .hero-img {
-        animation: none;
         border-radius: 16px;
-      }
-
-      .hero-visual-glow {
-        inset: 2% 2% -2%;
-        filter: blur(35px);
       }
 
       .hero-stats {
@@ -1061,7 +1057,8 @@
       }
 
       .usecase-media {
-        height: 190px;
+        aspect-ratio: 1000 / 747;
+        height: auto;
         border-radius: 14px;
       }
 
@@ -1340,50 +1337,11 @@
       background: none;
     }
 
-    /* Hero product visual: glow, gentle float, pointer tilt (via --rx/--ry) */
+    /* Hero product visual */
     .hero-visual {
       position: relative;
       max-width: 860px;
       margin: 0 auto;
-      transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transform-style: preserve-3d;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease, translate 0.9s ease;
-    }
-
-    .hero-visual .hero-img {
-      position: relative;
-      animation: heroFloat 8s ease-in-out infinite;
-    }
-
-    .hero-visual-glow {
-      position: absolute;
-      inset: 8% 6% -6%;
-      border-radius: 40px;
-      background: conic-gradient(from 180deg, rgba(249, 115, 22, 0.55), rgba(16, 185, 129, 0.45), rgba(139, 92, 246, 0.35), rgba(249, 115, 22, 0.55));
-      filter: blur(60px);
-      opacity: 0.55;
-      animation: spin 24s linear infinite;
-    }
-
-    .hero-visual::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.10) 48%, transparent 60%);
-      background-size: 250% 100%;
-      animation: glassSweep 7s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes heroFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
-    }
-
-    @keyframes glassSweep {
-      0%, 60% { background-position: 150% 0; }
-      100% { background-position: -100% 0; }
     }
 
     /* Primary buttons: light sweep on hover */
@@ -1652,7 +1610,7 @@
     .usecase-media {
       position: relative;
       margin: -28px -28px 22px;
-      height: 190px;
+      aspect-ratio: 1000 / 747;
       overflow: hidden;
     }
 
@@ -1661,11 +1619,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .review-card:hover .usecase-media img {
-      transform: scale(1.08);
     }
 
     .usecase-media::after {
@@ -1869,8 +1822,7 @@
           Honest engineering estimates, not contractor quotes · Real solar irradiance models · 100% transparent
         </p>
 
-        <div class="hero-visual fade-up" id="heroVisual">
-          <div class="hero-visual-glow" aria-hidden="true"></div>
+        <div class="hero-visual" id="heroVisual">
           <img src="hero.jpg" width="1376" height="768"
             alt="Solar Pulse app running on mobile and desktop showing solar dashboard and battery metrics"
             class="hero-img" fetchpriority="high" />
@@ -2182,7 +2134,6 @@
         <h4>Company</h4>
         <a href="/about.html">About Us</a>
         <a href="/brand.html">Brand &amp; Press Kit</a>
-        <a href="/promo.html">Commercial Studio</a>
         <a href="/contact.html">Contact Us</a>
         <a href="/contact.html">Support</a>
       </div>
@@ -2310,23 +2261,6 @@
       }
     }, { passive: true });
     onScroll();
-
-    // Hero product tilt follows the pointer (desktop only)
-    const heroSection = document.querySelector('.hero');
-    const heroVisual = document.getElementById('heroVisual');
-    if (heroSection && heroVisual && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
-      heroSection.addEventListener('pointermove', (e) => {
-        const r = heroSection.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        heroVisual.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
-        heroVisual.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg');
-      });
-      heroSection.addEventListener('pointerleave', () => {
-        heroVisual.style.setProperty('--rx', '0deg');
-        heroVisual.style.setProperty('--ry', '0deg');
-      });
-    }
 
     // ── TOAST ──
     let toastTimeout;
