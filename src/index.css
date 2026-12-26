@@ -21,65 +21,76 @@
   --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
-/* Light Mode — Linear Inverse Surface Ladder */
+/* ==========================================================================
+   SOLAR PULSE — 3-COLOR CLEAN-ENERGY COLORWAY (EDIT TOKENS HERE)
+   1. Foundation: Midnight Slate (#0b1117 / #121923) & Daylight Paper (#f6f9fc / #ffffff)
+   2. Primary Accent: Clean Energy Emerald (#3ecf8e dark / #059669 light)
+   3. Secondary Telemetry Accents: Electric Sky Cyan (#38bdf8) & Solar Gold (#f59e0b)
+   ========================================================================== */
+
+/* Light Mode — Daylight Paper + Emerald + Sky Blue + Solar Amber */
 :root[data-theme='light'] {
-  --bg-primary: #ffffff;
-  --bg-secondary: #f5f6f6;
-  --bg-surface-2: #f6f7f7;
-  --bg-surface-3: #eceef0;
-  --bg-sidebar: #0f1011;
-  --bg-sidebar-hover: #18191a;
-  --bg-sidebar-active: #f97316;
+  /* 1. Surfaces & Hairlines */
+  --bg-primary: #f6f9fc;
+  --bg-secondary: #ffffff;
+  --bg-surface-2: #eef2f6;
+  --bg-surface-3: #e2e8f0;
+  --bg-sidebar: #0f172a;
+  --bg-sidebar-hover: #1e293b;
+  --bg-sidebar-active: #10b981;
 
-  --text-primary: #0f1011;
-  --text-secondary: #4a4e57;
-  --text-muted: #6e737d;
-  --text-light: #f7f8f8;
+  /* 2. Text Hierarchy */
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-light: #f8fafc;
 
-  --border-color: #e2e4e9;
-  --border-strong: #cdd0d7;
-  --border-focus: #c2410c;
+  --border-color: #dbe3ec;
+  --border-strong: #cbd5e1;
+  --border-focus: #059669;
 
-  --color-solar: 18, 95%, 40%;
-  --color-solar-fill: #f97316;
-  --color-solar-text: #c2410c;
-  --color-solar-glow: rgba(194, 65, 12, 0.1);
+  /* 3. Three-Color Domain Palette (Solar Gold + Clean Emerald + Sky Cyan) */
+  --color-solar: 32, 95%, 44%;
+  --color-solar-fill: #d97706;
+  --color-solar-text: #b45309;
+  --color-solar-glow: rgba(217, 119, 6, 0.12);
 
-  --color-gen: 134, 62%, 34%;
-  --color-gen-fill: #27a644;
-  --color-gen-glow: rgba(39, 166, 68, 0.12);
+  --color-gen: 158, 84%, 32%;
+  --color-gen-fill: #059669;
+  --color-gen-glow: rgba(5, 150, 105, 0.12);
 
   --color-con: 340, 75%, 42%;
   --color-con-fill: #e11d48;
   --color-con-glow: rgba(225, 29, 72, 0.1);
 
-  --color-bat: 199, 89%, 34%;
+  --color-bat: 199, 89%, 38%;
   --color-bat-fill: #0284c7;
-  --color-bat-glow: rgba(2, 132, 199, 0.1);
+  --color-bat-glow: rgba(2, 132, 199, 0.12);
 
-  --btn-primary-bg: #f97316;
-  --btn-primary-text: #010102;
+  /* Primary Action Button (Emerald) */
+  --btn-primary-bg: #059669;
+  --btn-primary-text: #ffffff;
 
   --glass-bg: #ffffff;
-  --glass-border: #e2e4e9;
+  --glass-border: #dbe3ec;
   --glass-shadow: none;
 
   --profile-row-bg: #ffffff;
-  --profile-row-border: #e2e4e9;
+  --profile-row-border: #dbe3ec;
   --profile-text-primary: var(--text-primary);
   --profile-text-secondary: var(--text-secondary);
   --profile-subtitle-color: var(--text-secondary);
   --profile-input-bg: #ffffff;
-  --profile-input-border: #cdd0d7;
+  --profile-input-border: #cbd5e1;
   --profile-cancel-bg: #ffffff;
-  --profile-cancel-border: #cdd0d7;
+  --profile-cancel-border: #cbd5e1;
   --profile-cancel-text: var(--text-primary);
-  --profile-status-bg: rgba(39, 166, 68, 0.08);
-  --profile-status-border: rgba(39, 166, 68, 0.25);
-  --profile-status-text: #166534;
-  --status-success-bg: rgba(39, 166, 68, 0.08);
-  --status-success-border: rgba(39, 166, 68, 0.25);
-  --status-success-text: #166534;
+  --profile-status-bg: rgba(5, 150, 105, 0.08);
+  --profile-status-border: rgba(5, 150, 105, 0.25);
+  --profile-status-text: #065f46;
+  --status-success-bg: rgba(5, 150, 105, 0.08);
+  --status-success-border: rgba(5, 150, 105, 0.25);
+  --status-success-text: #065f46;
   --status-error-bg: rgba(220, 38, 38, 0.08);
   --status-error-border: rgba(220, 38, 38, 0.25);
   --status-error-text: #991b1b;
@@ -88,61 +99,65 @@
   --status-info-text: #075985;
 }
 
-/* Dark Mode — Linear 4-Step Surface Ladder (#010102 -> #0f1011 -> #141516 -> #18191a) */
+/* Dark Mode — Midnight Slate (#0b1117 -> #121923 -> #182230) + Emerald (#3ecf8e) + Sky Cyan (#38bdf8) + Solar Gold (#f59e0b) */
 :root[data-theme='dark'] {
-  --bg-primary: #010102;
-  --bg-secondary: #0f1011;
-  --bg-surface-2: #141516;
-  --bg-surface-3: #18191a;
-  --bg-sidebar: #090a0b;
-  --bg-sidebar-hover: #141516;
-  --bg-sidebar-active: #f97316;
+  /* 1. Surfaces & Hairlines */
+  --bg-primary: #0b1117;
+  --bg-secondary: #121923;
+  --bg-surface-2: #182230;
+  --bg-surface-3: #1f2b3c;
+  --bg-sidebar: #090e14;
+  --bg-sidebar-hover: #151e29;
+  --bg-sidebar-active: #3ecf8e;
 
-  --text-primary: #f7f8f8;
-  --text-secondary: #d0d6e0;
-  --text-muted: #8a8f98;
-  --text-light: #f7f8f8;
+  /* 2. Text Hierarchy */
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-light: #f8fafc;
 
-  --border-color: #23252a;
-  --border-strong: #34343a;
-  --border-focus: #f97316;
+  --border-color: #253244;
+  --border-strong: #334155;
+  --border-focus: #3ecf8e;
 
-  --color-solar: 25, 95%, 53%;
-  --color-solar-fill: #f97316;
-  --color-solar-text: #f97316;
-  --color-solar-glow: rgba(249, 115, 22, 0.14);
+  /* 3. Three-Color Domain Palette (Emerald + Sky Cyan + Solar Gold) */
+  --color-solar: 38, 92%, 50%;
+  --color-solar-fill: #f59e0b;
+  --color-solar-text: #fbbf24;
+  --color-solar-glow: rgba(245, 158, 11, 0.14);
 
-  --color-gen: 134, 62%, 40%;
-  --color-gen-fill: #27a644;
-  --color-gen-glow: rgba(39, 166, 68, 0.15);
+  --color-gen: 153, 60%, 53%;
+  --color-gen-fill: #3ecf8e;
+  --color-gen-glow: rgba(62, 207, 142, 0.16);
 
-  --color-con: 340, 82%, 56%;
-  --color-con-fill: #ec4899;
-  --color-con-glow: rgba(236, 72, 153, 0.15);
+  --color-con: 340, 82%, 58%;
+  --color-con-fill: #f43f5e;
+  --color-con-glow: rgba(244, 63, 94, 0.14);
 
-  --color-bat: 199, 89%, 48%;
+  --color-bat: 199, 92%, 60%;
   --color-bat-fill: #38bdf8;
-  --color-bat-glow: rgba(56, 189, 248, 0.15);
+  --color-bat-glow: rgba(56, 189, 248, 0.16);
 
-  --btn-primary-bg: #f97316;
-  --btn-primary-text: #010102;
+  /* Primary Action Button (Emerald) */
+  --btn-primary-bg: #3ecf8e;
+  --btn-primary-text: #05160e;
 
-  --glass-bg: #0f1011;
-  --glass-border: #23252a;
+  --glass-bg: #121923;
+  --glass-border: #253244;
   --glass-shadow: none;
 
-  --profile-row-bg: #141516;
-  --profile-row-border: #23252a;
-  --profile-text-primary: #f7f8f8;
-  --profile-text-secondary: #8a8f98;
-  --profile-subtitle-color: #d0d6e0;
-  --profile-input-bg: #141516;
-  --profile-input-border: #34343a;
-  --profile-cancel-bg: #141516;
-  --profile-cancel-border: #34343a;
-  --profile-cancel-text: #f7f8f8;
-  --profile-status-bg: #141516;
-  --profile-status-border: #23252a;
+  --profile-row-bg: #182230;
+  --profile-row-border: #253244;
+  --profile-text-primary: #f1f5f9;
+  --profile-text-secondary: #94a3b8;
+  --profile-subtitle-color: #cbd5e1;
+  --profile-input-bg: #182230;
+  --profile-input-border: #334155;
+  --profile-cancel-bg: #182230;
+  --profile-cancel-border: #334155;
+  --profile-cancel-text: #f1f5f9;
+  --profile-status-bg: #182230;
+  --profile-status-border: #253244;
   --profile-status-text: #f7f8f8;
   --status-success-bg: rgba(39, 166, 68, 0.12);
   --status-success-border: rgba(39, 166, 68, 0.3);
@@ -1726,21 +1741,19 @@ input[type="range"]::-webkit-slider-thumb:hover {
 .auth-submit-btn {
   width: 100%;
   min-height: 50px;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   border: none;
   font-size: 0.95rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-  color: #070b13;
-  box-shadow: 0 8px 24px -4px rgba(249, 115, 22, 0.55);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  background: var(--btn-primary-bg, #3ecf8e);
+  color: var(--btn-primary-text, #05160e);
+  transition: opacity var(--transition-fast);
 }
 
 .auth-submit-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px -4px rgba(249, 115, 22, 0.7);
+  opacity: 0.92;
 }
 
 .auth-status-message {
@@ -1901,14 +1914,14 @@ input[type="range"]::-webkit-slider-thumb:hover {
 }
 
 :root[data-theme='light'] .dashboard-hero-banner {
-  background: #f5f6f6;
-  border: 1px solid #e2e4e9;
+  background: #ffffff;
+  border: 1px solid #dbe3ec;
   box-shadow: none;
 }
 
 :root[data-theme='dark'] .dashboard-hero-banner {
-  background: #0f1011;
-  border: 1px solid #23252a;
+  background: #121923;
+  border: 1px solid #253244;
   box-shadow: none;
 }
 

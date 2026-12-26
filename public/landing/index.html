@@ -30,20 +30,26 @@
       padding: 0;
     }
 
+    /* ========================================================================
+       SOLAR PULSE LANDING — 3-COLOR CLEAN-ENERGY PALETTE (EDIT TOKENS HERE)
+       1. Foundation: Midnight Slate (#0b1117 / #121923 / #182230)
+       2. Primary Accent: Clean Energy Emerald (#3ecf8e)
+       3. Telemetry Accents: Electric Sky Cyan (#38bdf8) & Solar Gold (#f59e0b)
+       ======================================================================== */
     :root {
-      /* Linear-inspired Surface Ladder (awesome-design/design-md/linear.app) + Solar Pulse Accent */
-      --solar: #f97316;
-      --solar-dark: #c2410c;
-      --solar-light: #fb923c;
-      --green: #27a644;
-      --blue: #38bdf8;
-      --bg: #010102;
-      --bg2: #0f1011;
-      --bg3: #141516;
-      --border: #23252a;
-      --border-strong: #34343a;
-      --text: #f7f8f8;
-      --muted: #8a8f98;
+      --solar: #3ecf8e;        /* Primary Brand & CTA (Clean Energy Emerald) */
+      --solar-dark: #10b981;   /* Hover / Deeper Emerald */
+      --solar-light: #6ee7b7;  /* Highlight Emerald */
+      --green: #3ecf8e;        /* Positive ROI / Generation */
+      --blue: #38bdf8;         /* Secondary Accent (Electric Sky Cyan) */
+      --amber: #f59e0b;        /* Third Accent (Warm Solar Gold) */
+      --bg: #0b1117;           /* Main Canvas (Midnight Slate) */
+      --bg2: #121923;          /* Section & Card Surface */
+      --bg3: #182230;          /* Elevated Tile Surface */
+      --border: #253244;       /* Subtle Hairline Border */
+      --border-strong: #334155;/* Hover / Strong Border */
+      --text: #f1f5f9;         /* Primary Text */
+      --muted: #94a3b8;        /* Secondary Muted Text */
       --radius: 12px;
       --radius-lg: 16px;
     }
@@ -77,7 +83,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(1, 1, 2, 0.92);
+      background: rgba(11, 17, 23, 0.92);
       border-bottom: 1px solid var(--border);
     }
 
@@ -95,8 +101,8 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: rgba(249, 115, 22, 0.12);
-      border: 1px solid rgba(249, 115, 22, 0.25);
+      background: rgba(62, 207, 142, 0.12);
+      border: 1px solid rgba(62, 207, 142, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -143,8 +149,7 @@
     }
 
     .nav-cta:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.4);
+      background: var(--solar-light);
     }
 
     .hamburger {
@@ -221,21 +226,19 @@
       align-items: center;
       gap: 10px;
       background: var(--solar);
-      color: #070b13;
-      font-weight: 800;
+      color: #05160e;
+      font-weight: 700;
       font-size: 1rem;
-      padding: 16px 32px;
+      padding: 15px 30px;
       border-radius: var(--radius);
       text-decoration: none;
       border: none;
       cursor: pointer;
-      transition: all 0.25s;
-      box-shadow: 0 4px 24px rgba(249, 115, 22, 0.35);
+      transition: background-color 0.15s ease, opacity 0.15s ease;
     }
 
     .btn-primary-lg:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 36px rgba(249, 115, 22, 0.5);
+      background: var(--solar-light);
     }
 
     .btn-outline-lg {
@@ -469,12 +472,11 @@
 
     .btn-download-primary {
       background: var(--solar);
-      color: #070b13;
+      color: #05160e;
     }
 
     .btn-download-primary:hover {
-      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.4);
-      transform: translateY(-1px);
+      background: var(--solar-light);
     }
 
     .btn-download-secondary {
@@ -599,14 +601,14 @@
     .form-submit {
       width: 100%;
       padding: 14px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--solar), #ef4444);
-      color: #000;
-      font-weight: 800;
+      border-radius: 10px;
+      background: var(--solar);
+      color: #05160e;
+      font-weight: 700;
       font-size: 1rem;
       border: none;
       cursor: pointer;
-      transition: all 0.25s;
+      transition: background-color 0.15s ease;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -614,8 +616,7 @@
     }
 
     .form-submit:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+      background: var(--solar-light);
     }
 
     .form-submit:disabled {
@@ -1174,8 +1175,7 @@
       width: 100%;
       transform-origin: 0 50%;
       transform: scaleX(0);
-      background: linear-gradient(90deg, var(--solar), #fbbf24, var(--green));
-      box-shadow: 0 0 12px rgba(249, 115, 22, 0.7);
+      background: linear-gradient(90deg, var(--amber), var(--green), var(--blue));
     }
 
     /* Clean Linear Hairline Canvas — zero atmospheric aurora or spotlight noise */
