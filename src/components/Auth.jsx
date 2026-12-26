@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Sun, Leaf, Battery, ShieldCheck, ShieldAlert, Lock, ArrowRight, Zap } from 'lucide-react';
+import { Sun, Leaf, Battery, ShieldCheck, ShieldAlert, Lock, ArrowRight, Zap } from './Icons';
 import {
   auth,
   createUserWithEmailAndPassword,

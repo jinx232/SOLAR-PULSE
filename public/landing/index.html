@@ -31,19 +31,21 @@
     }
 
     :root {
+      /* Linear-inspired Surface Ladder (awesome-design/design-md/linear.app) + Solar Pulse Accent */
       --solar: #f97316;
       --solar-dark: #c2410c;
       --solar-light: #fb923c;
-      --green: #10b981;
-      --blue: #06b6d4;
-      --bg: #0a0e1a;
-      --bg2: #111827;
-      --bg3: #1a2235;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --radius: 16px;
-      --radius-lg: 24px;
+      --green: #27a644;
+      --blue: #38bdf8;
+      --bg: #010102;
+      --bg2: #0f1011;
+      --bg3: #141516;
+      --border: #23252a;
+      --border-strong: #34343a;
+      --text: #f7f8f8;
+      --muted: #8a8f98;
+      --radius: 12px;
+      --radius-lg: 16px;
     }
 
     html {
@@ -53,13 +55,15 @@
     }
 
     body {
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
       overflow-x: hidden;
       max-width: 100vw;
       position: relative;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* ── NAV ── */
@@ -69,12 +73,11 @@
       left: 0;
       right: 0;
       z-index: 100;
-      padding: 16px 24px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(10, 14, 26, 0.85);
-      backdrop-filter: blur(20px);
+      background: rgba(1, 1, 2, 0.92);
       border-bottom: 1px solid var(--border);
     }
 
@@ -162,20 +165,12 @@
       justify-content: center;
       position: relative;
       overflow: hidden;
-      background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(245, 158, 11, 0.15) 0%, transparent 70%),
-        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 60%),
-        var(--bg);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
     }
 
     .hero-glow {
-      position: absolute;
-      top: 15%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(ellipse, rgba(245, 158, 11, 0.12) 0%, transparent 70%);
-      pointer-events: none;
+      display: none;
     }
 
     .hero-inner {
@@ -190,18 +185,18 @@
       display: inline-block;
       color: var(--solar);
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 600;
       margin-bottom: 20px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
     }
 
     h1.hero-title {
-      font-size: clamp(2.4rem, 7vw, 4.6rem);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.025em;
-      color: #ffffff;
+      font-size: clamp(2.4rem, 6vw, 4.25rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--text);
       margin-bottom: 20px;
     }
 
@@ -321,8 +316,8 @@
     }
 
     h2.section-title {
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: 800;
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      font-weight: 600;
       letter-spacing: -0.025em;
       line-height: 1.15;
       margin-bottom: 16px;
@@ -332,13 +327,15 @@
       color: var(--muted);
       font-size: 1.05rem;
       max-width: 560px;
-      line-height: 1.7;
+      line-height: 1.65;
       margin-bottom: 56px;
     }
 
     /* ── FEATURES ── */
     #features {
       background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
     .features-grid {
@@ -352,30 +349,13 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 28px;
-      transition: all 0.3s;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
       position: relative;
       overflow: hidden;
     }
 
-    .feature-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--solar), transparent);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
     .feature-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(245, 158, 11, 0.2);
-    }
-
-    .feature-card:hover::before {
-      opacity: 1;
+      border-color: var(--border-strong);
     }
 
     .feature-icon {
@@ -419,12 +399,11 @@
       border-radius: var(--radius);
       padding: 28px;
       text-align: center;
-      transition: all 0.3s;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .download-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(245, 158, 11, 0.25);
+      border-color: var(--border-strong);
     }
 
     .download-platform-icon {
@@ -438,35 +417,26 @@
     .download-app-icon {
       width: 72px;
       height: 72px;
-      border-radius: 18px;
+      border-radius: 14px;
       display: block;
-      box-shadow: 0 12px 30px rgba(249, 115, 22, 0.35), 0 0 0 1px rgba(249, 115, 22, 0.4);
-      transition: transform 0.25s ease-out, box-shadow 0.25s ease;
-    }
-
-    .download-card:hover .download-app-icon {
-      transform: scale(1.08) translateY(-3px);
-      box-shadow: 0 18px 44px rgba(249, 115, 22, 0.55), 0 0 0 1.5px rgba(249, 115, 22, 0.7);
+      border: 1px solid var(--border-strong);
     }
 
     .download-platform-svg {
       width: 72px;
       height: 72px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      background: var(--bg2);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--solar);
-      transition: all 0.3s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .download-card:hover .download-platform-svg {
-      transform: scale(1.08) translateY(-3px);
-      border-color: rgba(249, 115, 22, 0.4);
-      background: rgba(249, 115, 22, 0.1);
-      color: #fb923c;
+      border-color: var(--border-strong);
     }
 
     .download-platform-name {
@@ -1130,7 +1100,9 @@
     }
 
     @keyframes dividerFlow {
-      to { background-position: -200% 0; }
+      to {
+        background-position: -200% 0;
+      }
     }
 
     /* App store badge style */
@@ -1206,172 +1178,28 @@
       box-shadow: 0 0 12px rgba(249, 115, 22, 0.7);
     }
 
-    /* Hero atmosphere */
+    /* Clean Linear Hairline Canvas — zero atmospheric aurora or spotlight noise */
     .hero-bg {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .aurora {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.55;
-      will-change: transform;
-    }
-
-    .aurora.a1 {
-      width: 620px; height: 620px; top: -220px; left: 50%; margin-left: -310px;
-      background: radial-gradient(circle, rgba(249, 115, 22, 0.55), transparent 65%);
-      animation: auroraDrift1 18s ease-in-out infinite alternate;
-    }
-
-    .aurora.a2 {
-      width: 520px; height: 520px; bottom: -160px; right: -120px;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.45), transparent 65%);
-      animation: auroraDrift2 22s ease-in-out infinite alternate;
-    }
-
-    .aurora.a3 {
-      width: 440px; height: 440px; top: 35%; left: -160px;
-      background: radial-gradient(circle, rgba(139, 92, 246, 0.35), transparent 65%);
-      animation: auroraDrift3 26s ease-in-out infinite alternate;
-    }
-
-    @keyframes auroraDrift1 { to { transform: translate(80px, 60px) scale(1.15); } }
-    @keyframes auroraDrift2 { to { transform: translate(-120px, -80px) scale(1.2); } }
-    @keyframes auroraDrift3 { to { transform: translate(140px, -40px) scale(0.9); } }
-
-    .hero-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-      background-size: 64px 64px;
-      -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000 30%, transparent 75%);
-      mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000 30%, transparent 75%);
-      animation: gridPan 40s linear infinite;
-    }
-
-    @keyframes gridPan { to { background-position: 64px 64px, 64px 64px; } }
-
-    /* Slowly rotating "sun" rings behind the headline */
-    .sun-rings {
-      position: absolute;
-      top: 6%;
-      left: 50%;
-      width: 760px;
-      height: 760px;
-      margin-left: -380px;
-    }
-
-    .sun-rings span {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 1px dashed rgba(249, 115, 22, 0.18);
-      animation: spin 90s linear infinite;
-    }
-
-    .sun-rings span:nth-child(2) {
-      inset: 90px;
-      border-style: solid;
-      border-color: rgba(251, 191, 36, 0.10);
-      animation-duration: 60s;
-      animation-direction: reverse;
-    }
-
-    .sun-rings span:nth-child(3) {
-      inset: 190px;
-      border-color: rgba(16, 185, 129, 0.14);
-      animation-duration: 45s;
-    }
-
-    .sun-rings span::after {
-      content: '';
-      position: absolute;
-      top: -4px;
-      left: 50%;
-      width: 8px;
-      height: 8px;
-      margin-left: -4px;
-      border-radius: 50%;
-      background: var(--solar);
-      box-shadow: 0 0 14px 4px rgba(249, 115, 22, 0.6);
-    }
-
-    .sun-rings span:nth-child(3)::after {
-      background: var(--green);
-      box-shadow: 0 0 14px 4px rgba(16, 185, 129, 0.6);
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Rising sun embers */
-    .embers span {
-      position: absolute;
-      bottom: -10px;
-      left: var(--x);
-      width: var(--sz, 4px);
-      height: var(--sz, 4px);
-      border-radius: 50%;
-      background: radial-gradient(circle, #fde68a, rgba(249, 115, 22, 0.9) 60%, transparent 70%);
-      opacity: 0;
-      animation: emberRise var(--d, 12s) linear var(--s, 0s) infinite;
-    }
-
-    @keyframes emberRise {
-      0% { transform: translate(0, 0); opacity: 0; }
-      10% { opacity: 0.9; }
-      70% { opacity: 0.5; }
-      100% { transform: translate(var(--dx, 30px), -105vh); opacity: 0; }
+      display: none;
     }
 
     /* Hero headline styling */
     h1.hero-title {
-      color: #ffffff;
+      color: var(--text);
       background: none;
     }
 
-    /* Hero product visual */
+    /* Hero product visual (Linear surface-1 screenshot frame) */
     .hero-visual {
       position: relative;
       max-width: 860px;
       margin: 0 auto;
+      padding: 8px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
     }
 
-    /* Primary buttons: light sweep on hover */
-    .btn-primary-lg,
-    .btn-download-primary,
-    .nav-cta {
-      position: relative;
-      overflow: hidden;
-      isolation: isolate;
-    }
-
-    .btn-primary-lg::after,
-    .btn-download-primary::after,
-    .nav-cta::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
-      transform: translateX(-120%);
-      transition: transform 0.7s ease;
-      z-index: -1;
-    }
-
-    .btn-primary-lg:hover::after,
-    .btn-download-primary:hover::after,
-    .nav-cta:hover::after {
-      transform: translateX(120%);
-    }
-
-    /* Cursor spotlight on cards (--mx/--my set by JS) */
     .feature-card,
     .download-card,
     .review-card {
@@ -1379,56 +1207,15 @@
       overflow: hidden;
     }
 
-    .feature-card::after,
-    .download-card::after,
-    .review-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, -20%), rgba(249, 115, 22, 0.13), transparent 60%);
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      pointer-events: none;
-    }
-
-    .feature-card:hover::after,
-    .download-card:hover::after,
-    .review-card:hover::after {
-      opacity: 1;
-    }
-
     .feature-card:hover,
     .download-card:hover,
     .review-card:hover {
-      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(249, 115, 22, 0.18);
+      border-color: var(--border-strong);
     }
 
-    .feature-icon {
-      transition: transform 0.25s ease-out;
-    }
-
-    .feature-card:hover .feature-icon {
-      transform: scale(1.12) rotate(-6deg);
-    }
-
-    /* Features section: soft moving glow behind the grid */
     #features {
       position: relative;
       overflow: hidden;
-    }
-
-    #features::before {
-      content: '';
-      position: absolute;
-      width: 700px;
-      height: 700px;
-      right: -250px;
-      top: -200px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(249, 115, 22, 0.10), transparent 65%);
-      animation: auroraDrift2 24s ease-in-out infinite alternate;
-      pointer-events: none;
     }
 
     #features .section-inner {
@@ -1439,9 +1226,8 @@
     .showcase {
       position: relative;
       overflow: hidden;
-      background:
-        radial-gradient(ellipse 60% 50% at 15% 50%, rgba(16, 185, 129, 0.08), transparent 70%),
-        var(--bg);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
     }
 
     .showcase-grid {
@@ -1504,13 +1290,33 @@
       flex-shrink: 0;
     }
 
-    .chip-a { top: 8%; left: -28px; }
-    .chip-b { top: 44%; right: -32px; animation-delay: -2s; }
-    .chip-c { bottom: 7%; left: 10%; animation-delay: -4s; }
+    .chip-a {
+      top: 8%;
+      left: -28px;
+    }
+
+    .chip-b {
+      top: 44%;
+      right: -32px;
+      animation-delay: -2s;
+    }
+
+    .chip-c {
+      bottom: 7%;
+      left: 10%;
+      animation-delay: -4s;
+    }
 
     @keyframes chipBob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
     }
 
     .charge-bar {
@@ -1532,8 +1338,13 @@
     }
 
     @keyframes charge {
-      from { width: 38%; }
-      to { width: 92%; }
+      from {
+        width: 38%;
+      }
+
+      to {
+        width: 92%;
+      }
     }
 
     .showcase-copy .section-sub {
@@ -1595,15 +1406,18 @@
     }
 
     @keyframes kenBurns {
-      from { transform: scale(1) translate(0, 0); }
-      to { transform: scale(1.12) translate(-2%, -1.5%); }
+      from {
+        transform: scale(1) translate(0, 0);
+      }
+
+      to {
+        transform: scale(1.12) translate(-2%, -1.5%);
+      }
     }
 
     #download .download-card {
-      background: rgba(17, 24, 39, 0.68);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-color: rgba(255, 255, 255, 0.1);
+      background: var(--bg2);
+      border-color: var(--border);
     }
 
     /* ── USE-CASE PHOTO HEADERS ── */
@@ -1634,33 +1448,19 @@
       bottom: 14px;
       z-index: 1;
       font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 5px 10px;
-      border-radius: 99px;
-      background: rgba(10, 14, 26, 0.75);
-      border: 1px solid rgba(249, 115, 22, 0.4);
-      color: #fdba74;
-      backdrop-filter: blur(8px);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
     }
 
     #reviews {
       position: relative;
       overflow: hidden;
-    }
-
-    #reviews::before {
-      content: '';
-      position: absolute;
-      width: 640px;
-      height: 640px;
-      left: -260px;
-      bottom: -260px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.09), transparent 65%);
-      animation: auroraDrift1 26s ease-in-out infinite alternate;
-      pointer-events: none;
     }
 
     #reviews .section-inner {
@@ -1674,8 +1474,13 @@
         gap: 48px;
       }
 
-      .chip-a { left: 8px; }
-      .chip-b { right: 8px; }
+      .chip-a {
+        left: 8px;
+      }
+
+      .chip-b {
+        right: 8px;
+      }
 
       .sun-rings {
         width: 520px;
@@ -1735,7 +1540,8 @@
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     <a href="#" class="nav-logo" aria-label="Solar Pulse Home">
       <div class="nav-logo-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" style="display:block;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true"
+          style="display:block;">
           <rect width="100" height="100" rx="22" fill="#070b13" />
           <circle cx="50" cy="50" r="32" fill="none" stroke="rgba(249, 115, 22, 0.25)" stroke-width="1.5" />
           <g fill="#ea580c">
@@ -1754,7 +1560,8 @@
           </g>
           <circle cx="50" cy="50" r="23" fill="#0b1120" stroke="#f97316" stroke-width="2.5" />
           <circle cx="50" cy="50" r="19.5" fill="none" stroke="rgba(249, 115, 22, 0.4)" stroke-width="1" />
-          <path d="M 28,50 L 40,50 L 45,34 L 51,64 L 56,42 L 60,50 L 72,50" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 28,50 L 40,50 L 45,34 L 51,64 L 56,42 L 60,50 L 72,50" fill="none" stroke="#f97316"
+            stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </div>
       Solar Pulse
@@ -1785,7 +1592,8 @@
     <a href="#features" onclick="closeMobileMenu()">Features</a>
     <a href="/about.html" onclick="closeMobileMenu()">About Us</a>
     <a href="/contact.html" onclick="closeMobileMenu()">Contact</a>
-    <a href="/index.html#/calculator" style="background:var(--solar);color:#070b13;font-weight:800;">Calculate System Size →</a>
+    <a href="/index.html#/calculator" style="background:var(--solar);color:#070b13;font-weight:800;">Calculate System
+      Size →</a>
   </div>
 
   <!-- ── HERO ── -->
@@ -1854,7 +1662,8 @@
       <div class="section-inner">
         <span class="section-tag">Target Workflows</span>
         <h2 class="section-title" id="workflows-heading">Engineered for real-world<br />solar deployment</h2>
-        <p class="section-sub">Purpose-built tools for homeowners, solar installers, and energy consultants across West Africa and global markets.</p>
+        <p class="section-sub">Purpose-built tools for homeowners, solar installers, and energy consultants across West
+          Africa and global markets.</p>
 
         <div class="reviews-grid">
           <div class="review-card fade-up">
@@ -1864,13 +1673,29 @@
               <span class="usecase-chip">Residential</span>
             </div>
             <div class="review-stars">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
             </div>
-            <p class="review-text">"Residential Sizing: Accurately sizes solar array kWh output, battery capacity, and inverter surge requirements for homes transitioning from grid instability or fossil fuel generators."</p>
+            <p class="review-text">"Residential Sizing: Accurately sizes solar array kWh output, battery capacity, and
+              inverter surge requirements for homes transitioning from grid instability or fossil fuel generators."</p>
             <div class="reviewer">
               <div class="reviewer-avatar">NG</div>
               <div>
@@ -1886,13 +1711,29 @@
               <span class="usecase-chip">Commercial</span>
             </div>
             <div class="review-stars">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
             </div>
-            <p class="review-text">"Financial Viability: Models 25-year lifecycle savings, cumulative utility bill inflation, NPV, and panel degradation to provide transparent ROI and break-even timelines."</p>
+            <p class="review-text">"Financial Viability: Models 25-year lifecycle savings, cumulative utility bill
+              inflation, NPV, and panel degradation to provide transparent ROI and break-even timelines."</p>
             <div class="reviewer">
               <div class="reviewer-avatar">GL</div>
               <div>
@@ -1908,13 +1749,29 @@
               <span class="usecase-chip">Installers</span>
             </div>
             <div class="review-stars">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
             </div>
-            <p class="review-text">"Field Engineering Audits: Quick appliance inventory logging, geographic azimuth/tilt baselines, and one-click printable engineering audit reports for client proposals."</p>
+            <p class="review-text">"Field Engineering Audits: Quick appliance inventory logging, geographic azimuth/tilt
+              baselines, and one-click printable engineering audit reports for client proposals."</p>
             <div class="reviewer">
               <div class="reviewer-avatar">PV</div>
               <div>
@@ -1936,7 +1793,11 @@
 
           <div class="glass-chip chip-a">
             <span class="chip-icon" style="background:rgba(16,185,129,0.18); color:#34d399;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="18" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="18" height="10" rx="2" />
+                <line x1="22" y1="11" x2="22" y2="13" />
+              </svg>
             </span>
             <div>
               <small>Battery bank</small>
@@ -1947,7 +1808,10 @@
 
           <div class="glass-chip chip-b">
             <span class="chip-icon" style="background:rgba(249,115,22,0.18); color:#fb923c;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
             </span>
             <div>
               <small>Hybrid inverter</small>
@@ -1957,31 +1821,51 @@
 
           <div class="glass-chip chip-c">
             <span class="chip-icon" style="background:rgba(59,130,246,0.18); color:#60a5fa;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
             </span>
             <div>
               <small>Night backup</small>
               <strong>~9 h at 1.4 kW</strong>
             </div>
           </div>
-          <p class="showcase-note">Example sizing output for a 3-bedroom home. Your numbers come from your own appliance list.</p>
+          <p class="showcase-note">Example sizing output for a 3-bedroom home. Your numbers come from your own appliance
+            list.</p>
         </div>
 
         <div class="showcase-copy fade-up">
           <span class="section-tag">Sizing Engine</span>
-          <h2 class="section-title" id="storage-heading">Size the inverter and battery bank before you spend a naira</h2>
-          <p class="section-sub">List your appliances once. Solar Pulse works out continuous load, motor surge, depth-of-discharge and autonomy, then recommends an inverter, battery bank and panel array that actually fit together.</p>
+          <h2 class="section-title" id="storage-heading">Size the inverter and battery bank before you spend a naira
+          </h2>
+          <p class="section-sub">List your appliances once. Solar Pulse works out continuous load, motor surge,
+            depth-of-discharge and autonomy, then recommends an inverter, battery bank and panel array that actually fit
+            together.</p>
           <ul class="check-list">
             <li>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
               Surge-aware inverter sizing for pumps, ACs and fridges
             </li>
             <li>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
               Battery capacity from your real overnight usage and chemistry (Li-ion or lead-acid)
             </li>
             <li>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
               Panel count matched to your city's peak sun hours
             </li>
           </ul>
@@ -1995,50 +1879,91 @@
       <div class="section-inner">
         <span class="section-tag">Platform Features</span>
         <h2 class="section-title" id="features-heading">Everything you need<br />to plan solar with confidence</h2>
-        <p class="section-sub">From interactive system simulations to 25-year lifecycle models — Solar Pulse equips homeowners and installers with transparent tools.</p>
+        <p class="section-sub">From interactive system simulations to 25-year lifecycle models — Solar Pulse equips
+          homeowners and installers with transparent tools.</p>
 
         <div class="features-grid">
           <div class="feature-card fade-up">
             <div class="feature-icon" style="background:rgba(245,158,11,0.15); color:#f59e0b;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
             </div>
             <div class="feature-title">Telemetry Simulator</div>
-            <p class="feature-desc">Interactive physics simulation of solar PV generation, battery charge/discharge curves, and grid power flows under dynamic cloud cover.</p>
+            <p class="feature-desc">Interactive physics simulation of solar PV generation, battery charge/discharge
+              curves, and grid power flows under dynamic cloud cover.</p>
           </div>
           <div class="feature-card fade-up">
             <div class="feature-icon" style="background:rgba(16,185,129,0.15); color:#10b981;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2" />
+                <line x1="8" y1="6" x2="16" y2="6" />
+                <line x1="16" y1="14" x2="16" y2="18" />
+                <path d="M16 10h.01" />
+                <path d="M12 10h.01" />
+                <path d="M8 10h.01" />
+                <path d="M12 14h.01" />
+                <path d="M8 14h.01" />
+                <path d="M12 18h.01" />
+                <path d="M8 18h.01" />
+              </svg>
             </div>
             <div class="feature-title">Consumption Calculator</div>
-            <p class="feature-desc">Log household and commercial loads with continuous and motor surge wattage to accurately specify inverter and battery requirements.</p>
+            <p class="feature-desc">Log household and commercial loads with continuous and motor surge wattage to
+              accurately specify inverter and battery requirements.</p>
           </div>
           <div class="feature-card fade-up">
             <div class="feature-icon" style="background:rgba(59,130,246,0.15); color:#3b82f6;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                <polyline points="17 6 23 6 23 12" />
+              </svg>
             </div>
             <div class="feature-title">25-Year Life-Cycle Estimator</div>
-            <p class="feature-desc">Generate comprehensive financial models factoring in utility inflation, local tariffs, NPV, IRR, and PV panel degradation over 25 years.</p>
+            <p class="feature-desc">Generate comprehensive financial models factoring in utility inflation, local
+              tariffs, NPV, IRR, and PV panel degradation over 25 years.</p>
           </div>
           <div class="feature-card fade-up">
             <div class="feature-icon" style="background:rgba(139,92,246,0.15); color:#8b5cf6;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+              </svg>
             </div>
             <div class="feature-title">Orientation Optimizer</div>
-            <p class="feature-desc">Determine optimal roof azimuth and tilt angle based on latitude and regional solar peak sun hours via OpenStreetMap geocoding.</p>
+            <p class="feature-desc">Determine optimal roof azimuth and tilt angle based on latitude and regional solar
+              peak sun hours via OpenStreetMap geocoding.</p>
           </div>
           <div class="feature-card fade-up">
             <div class="feature-icon" style="background:rgba(245,158,11,0.15); color:#f59e0b;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16.01"/><line x1="16" y1="16" x2="16" y2="16.01"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="10" rx="2" />
+                <circle cx="12" cy="5" r="2" />
+                <path d="M12 7v4" />
+                <line x1="8" y1="16" x2="8" y2="16.01" />
+                <line x1="16" y1="16" x2="16" y2="16.01" />
+              </svg>
             </div>
             <div class="feature-title">AI Solar Advisor</div>
-            <p class="feature-desc">Ask any solar question and get instant expert answers powered by a specialized solar knowledge engine with source attribution.</p>
+            <p class="feature-desc">Ask any solar question and get instant expert answers powered by a specialized solar
+              knowledge engine with source attribution.</p>
           </div>
           <div class="feature-card fade-up">
             <div class="feature-icon" style="background:rgba(239,68,68,0.15); color:#ef4444;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
             </div>
             <div class="feature-title">Secure &amp; Private</div>
-            <p class="feature-desc">Client-side instant calculations. Firebase authentication with end-to-end secure storage when you choose to save projects.</p>
+            <p class="feature-desc">Client-side instant calculations. Firebase authentication with end-to-end secure
+              storage when you choose to save projects.</p>
           </div>
         </div>
       </div>
@@ -2051,15 +1976,19 @@
         <span class="section-tag">Cross-Platform Deployment</span>
         <h2 class="section-title" id="download-heading">One Universal App. Any Device.</h2>
         <p class="section-sub" style="margin: 0 auto 36px; max-width: 600px;">
-          Built with Progressive Web App technology, Solar Pulse runs seamlessly across iOS, Android, macOS, and Windows with offline caching and zero app-store download friction.
+          Built with Progressive Web App technology, Solar Pulse runs seamlessly across iOS, Android, macOS, and Windows
+          with offline caching and zero app-store download friction.
         </p>
 
-        <div style="background: rgba(17, 24, 39, 0.75); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px 32px; backdrop-filter: blur(16px); display: flex; flex-direction: column; align-items: center; gap: 18px;">
-          <a href="/index.html#/calculator" class="btn-primary-lg" style="width: auto; padding: 16px 40px; font-size: 1.05rem;">
+        <div
+          style="background: rgba(17, 24, 39, 0.75); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px 32px; backdrop-filter: blur(16px); display: flex; flex-direction: column; align-items: center; gap: 18px;">
+          <a href="/index.html#/calculator" class="btn-primary-lg"
+            style="width: auto; padding: 16px 40px; font-size: 1.05rem;">
             Launch Solar Pulse Web App →
           </a>
           <p style="font-size: 0.82rem; color: var(--muted); margin: 0;">
-            To install as a standalone app on your phone, open in Safari or Chrome and select <strong>Share &gt; Add to Home Screen</strong>.
+            To install as a standalone app on your phone, open in Safari or Chrome and select <strong>Share &gt; Add to
+              Home Screen</strong>.
           </p>
         </div>
       </div>
@@ -2071,7 +2000,8 @@
         <span class="section-tag">Engineering Desk</span>
         <h2 class="section-title" id="contact-heading">Need Commercial Sizing or Technical Guidance?</h2>
         <p class="section-sub" style="margin: 0 auto 32px; max-width: 640px;">
-          Whether you are an EPC contractor bidding on a commercial installation, a technician auditing motor inrush currents, or a homeowner evaluating vendor proposals, our engineering team is ready to assist.
+          Whether you are an EPC contractor bidding on a commercial installation, a technician auditing motor inrush
+          currents, or a homeowner evaluating vendor proposals, our engineering team is ready to assist.
         </p>
         <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
           <a href="/contact.html" class="btn-primary-lg" style="box-shadow: none;">
@@ -2081,7 +2011,8 @@
             About Our Methodology
           </a>
         </div>
-        <div style="display: flex; justify-content: center; gap: 24px; margin-top: 28px; font-size: 0.8rem; color: var(--muted); flex-wrap: wrap;">
+        <div
+          style="display: flex; justify-content: center; gap: 24px; margin-top: 28px; font-size: 0.8rem; color: var(--muted); flex-wrap: wrap;">
           <span>✓ 24-Hour Business Response</span>
           <span>✓ Direct Engineering Review</span>
           <span>✓ Zero Spam Guarantee</span>
@@ -2096,7 +2027,8 @@
       <div class="footer-brand">
         <a href="#" class="nav-logo" style="margin-bottom:0;">
           <div class="nav-logo-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" style="display:block;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true"
+              style="display:block;">
               <rect width="100" height="100" rx="22" fill="#070b13" />
               <circle cx="50" cy="50" r="32" fill="none" stroke="rgba(249, 115, 22, 0.25)" stroke-width="1.5" />
               <g fill="#ea580c">
@@ -2115,12 +2047,14 @@
               </g>
               <circle cx="50" cy="50" r="23" fill="#0b1120" stroke="#f97316" stroke-width="2.5" />
               <circle cx="50" cy="50" r="19.5" fill="none" stroke="rgba(249, 115, 22, 0.4)" stroke-width="1" />
-              <path d="M 28,50 L 40,50 L 45,34 L 51,64 L 56,42 L 60,50 L 72,50" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 28,50 L 40,50 L 45,34 L 51,64 L 56,42 L 60,50 L 72,50" fill="none" stroke="#f97316"
+                stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
           Solar Pulse
         </a>
-        <p>The open solar sizing and lifecycle ROI platform. Transparent engineering calculations for homeowners, commercial developers, and installers.</p>
+        <p>The open solar sizing and lifecycle ROI platform. Transparent engineering calculations for homeowners,
+          commercial developers, and installers.</p>
       </div>
       <div class="footer-col">
         <h4>Product</h4>
@@ -2146,7 +2080,8 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Solar Pulse™ (Solar Pulse Technologies Ltd). All rights reserved. Solar Pulse™ and the Solar Pulse logo are proprietary trademarks.</span>
+      <span>© 2026 Solar Pulse™ (Solar Pulse Technologies Ltd). All rights reserved. Solar Pulse™ and the Solar Pulse
+        logo are proprietary trademarks.</span>
       <div class="footer-bottom-links">
         <a href="/brand.html">Brand Kit</a>
         <a href="/privacy.html">Privacy</a>
@@ -2164,6 +2099,8 @@
     <span class="toast-msg" id="toastMsg"></span>
   </div>
 
+  <script src="/vendor/gsap.min.js"></script>
+  <script src="/vendor/ScrollTrigger.min.js"></script>
   <script>
     // ── MOBILE MENU ──
     const hamburger = document.getElementById('hamburgerBtn');
@@ -2185,82 +2122,124 @@
     mobileMenu.addEventListener('click', (e) => { if (e.target === mobileMenu) closeMobileMenu(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobileMenu(); });
 
-    // ── MOTION SYSTEM ──
+    // ── GSAP MOTION SYSTEM (Linear-grade precision, reduced-motion & offline safe) ──
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const navEl = document.querySelector('nav');
+    const progressEl = document.getElementById('scrollProgress');
 
-    // Stagger: give each card in a grid an index so reveals cascade
-    document.querySelectorAll('.features-grid, .download-grid, .reviews-grid').forEach(grid => {
-      [...grid.children].forEach((child, i) => child.style.setProperty('--i', i));
-    });
-
-    // Scroll reveal (one-shot)
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          observer.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-
-    // Count-up for hero stats (HTML holds the final value as a no-JS fallback)
     function renderCount(el, value) {
       const dec = Number(el.dataset.decimals || 0);
       el.textContent = (el.dataset.prefix || '') + value.toFixed(dec) + (el.dataset.suffix || '');
     }
-    function animateCount(el) {
-      const target = parseFloat(el.dataset.count);
-      const duration = 1600;
-      const start = performance.now();
-      function step(now) {
-        const p = Math.min(1, (now - start) / duration);
-        renderCount(el, target * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
-    if (!reduceMotion) {
-      const countObserver = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (!e.isIntersecting) return;
-          countObserver.unobserve(e.target);
-          animateCount(e.target);
+
+    const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+
+    if (hasGsap && !reduceMotion) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+
+      // Reveal CSS .fade-up elements immediately so GSAP owns their opacity/y without double-hiding
+      document.querySelectorAll('.fade-up').forEach((el) => {
+        el.style.transition = 'none';
+        el.classList.add('visible');
+      });
+
+      // 1. Hero Entrance Timeline (crisp, non-bouncy; hero-visual stays unstretched & static after reveal)
+      const heroTl = window.gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.55 } });
+      heroTl
+        .from('.hero-badge', { opacity: 0, y: 12, clearProps: 'transform,opacity' })
+        .from('h1.hero-title', { opacity: 0, y: 18, clearProps: 'transform,opacity' }, '-=0.38')
+        .from('.hero-sub', { opacity: 0, y: 14, clearProps: 'transform,opacity' }, '-=0.36')
+        .from('.hero-actions', { opacity: 0, y: 12, clearProps: 'transform,opacity' }, '-=0.34')
+        .from('.hero-visual', { opacity: 0, y: 14, duration: 0.5, clearProps: 'transform,opacity' }, '-=0.3')
+        .from('.hero-stats .hero-stat', { opacity: 0, y: 12, stagger: 0.06, duration: 0.4, clearProps: 'transform,opacity' }, '-=0.25');
+
+      // 2. Scroll-linked top progress bar + nav scrolled state
+      if (progressEl) {
+        window.gsap.to(progressEl, {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.body,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.15
+          }
         });
-      }, { threshold: 0.6 });
-      document.querySelectorAll('[data-count]').forEach(el => {
-        renderCount(el, 0);
-        countObserver.observe(el);
-      });
-    }
-
-    // Cursor spotlight on cards
-    document.querySelectorAll('.feature-card, .download-card, .review-card').forEach(card => {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    });
-
-    // Nav state + scroll progress (rAF-throttled)
-    const navEl = document.querySelector('nav');
-    const progressEl = document.getElementById('scrollProgress');
-    let scrollTicking = false;
-    function onScroll() {
-      const y = window.scrollY;
-      navEl.classList.toggle('scrolled', y > 24);
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      progressEl.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
-      scrollTicking = false;
-    }
-    window.addEventListener('scroll', () => {
-      if (!scrollTicking) {
-        requestAnimationFrame(onScroll);
-        scrollTicking = true;
       }
-    }, { passive: true });
-    onScroll();
+
+      window.ScrollTrigger.create({
+        start: 24,
+        onUpdate: (self) => {
+          if (navEl) navEl.classList.toggle('scrolled', self.scroll() > 24);
+        }
+      });
+
+      // 3. Staggered card grids on scroll
+      ['.reviews-grid .review-card', '.features-grid .feature-card', '.download-grid .download-card'].forEach((selector) => {
+        const cards = window.gsap.utils.toArray(selector);
+        if (!cards.length) return;
+        window.gsap.from(cards, {
+          opacity: 0,
+          y: 20,
+          duration: 0.45,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: cards[0].parentElement,
+            start: 'top 84%',
+            once: true
+          }
+        });
+      });
+
+      // 4. Storage showcase reveal
+      const showcaseEl = document.querySelector('#storage');
+      if (showcaseEl) {
+        window.gsap.from('#storage .showcase-media, #storage .showcase-copy', {
+          opacity: 0,
+          y: 20,
+          duration: 0.5,
+          stagger: 0.12,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: showcaseEl,
+            start: 'top 82%',
+            once: true
+          }
+        });
+      }
+
+      // 5. GSAP count-up for hero telemetry metrics
+      document.querySelectorAll('[data-count]').forEach((el) => {
+        const target = parseFloat(el.dataset.count);
+        const proxy = { val: 0 };
+        renderCount(el, 0);
+        window.gsap.to(proxy, {
+          val: target,
+          duration: 1.2,
+          ease: 'power2.out',
+          onUpdate: () => renderCount(el, proxy.val),
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 92%',
+            once: true
+          }
+        });
+      });
+    } else {
+      // Fallback for reduced motion or if GSAP script is unavailable
+      document.querySelectorAll('.fade-up').forEach((el) => el.classList.add('visible'));
+      if (progressEl && navEl) {
+        window.addEventListener('scroll', () => {
+          const y = window.scrollY;
+          navEl.classList.toggle('scrolled', y > 24);
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          progressEl.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+        }, { passive: true });
+      }
+    }
 
     // ── TOAST ──
     let toastTimeout;

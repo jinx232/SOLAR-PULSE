@@ -16,7 +16,7 @@ import {
   Download,
   MessageSquare,
   ExternalLink
-} from 'lucide-react';
+} from './Icons';
 
 export default function Dashboard({ user, onNavigate, onComplaint }) {
   // Live Simulation States

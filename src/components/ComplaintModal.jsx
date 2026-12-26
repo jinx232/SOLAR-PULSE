@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   X, Send, AlertTriangle, CheckCircle2, MessageSquare,
   Zap, Bug, CreditCard, UserCircle, Lightbulb, Flag
-} from 'lucide-react';
+} from './Icons';
 import { db } from '../utils/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 

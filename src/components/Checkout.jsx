@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, CheckCircle2, CreditCard, LockKeyhole, AlertCircle, Loader2 } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, CreditCard, LockKeyhole, AlertCircle, Loader2 } from './Icons';
 import { callInitializeTransaction, callVerifyTransaction } from '../utils/firebase';
 import { PLAN_CATALOGUE, formatMoney } from '../utils/plans';
 import { PaystackIcon, FlutterwaveIcon } from './ProviderIcons';

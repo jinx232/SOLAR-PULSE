@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, CreditCard, ShieldCheck, Sparkles, Users, FileText } from 'lucide-react';
+import { Check, CreditCard, ShieldCheck, Sparkles, Users, FileText } from './Icons';
 import { isAdminUser } from '../utils/firebase';
 import { PLAN_CATALOGUE, FREE_PLAN, getActivePlan, formatMoney } from '../utils/plans';
 

@@ -5,7 +5,7 @@ import {
   RotateCcw,
   Bot,
   User
-} from 'lucide-react';
+} from './Icons';
 import { isAdminUser } from '../utils/firebase';
 import { queryLocalExpert } from '../utils/solarExpert';
 import { useSolar } from '../context/SolarContext';

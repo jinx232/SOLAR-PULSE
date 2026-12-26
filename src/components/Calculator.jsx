@@ -24,7 +24,7 @@ import {
   ChevronDown,
   ChevronUp,
   SlidersHorizontal
-} from 'lucide-react';
+} from './Icons';
 import { loadSolarProject, saveSolarProject, auth } from '../utils/firebase';
 import { useSolar } from '../context/SolarContext';
 

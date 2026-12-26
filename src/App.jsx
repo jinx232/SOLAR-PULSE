@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
 import {
   Sun,
   Moon,
@@ -16,7 +17,7 @@ import {
   CreditCard,
   Download,
   HelpCircle
-} from 'lucide-react';
+} from './components/Icons';
 
 import { auth, clearChatHistory, isAdminUser, onAuthStateChanged, signOut, startPresence, subscribeToUserPlan, toAppUser } from './utils/firebase';
 
@@ -117,12 +118,80 @@ export default function App() {
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('');
   const [complaintOpen, setComplaintOpen] = useState(false);
+  const mainRef = useRef(null);
+  const dropdownRef = useRef(null);
 
   // Sync theme with HTML data-theme attribute and persist it
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('sp_theme', theme);
   }, [theme]);
+
+  // GSAP subtle Linear-grade view & card entrance transitions
+  useEffect(() => {
+    if (authLoading || !mainRef.current) return;
+    const prefersReduced = typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const ctx = gsap.context(() => {
+      const targets = mainRef.current.querySelectorAll(
+        '.premium-card, .dashboard-hero-banner, .dashboard-profile-card'
+      );
+      if (targets.length > 0) {
+        gsap.fromTo(
+          targets,
+          { opacity: 0, y: 12 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.35,
+            stagger: 0.04,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+      } else if (mainRef.current.firstElementChild) {
+        gsap.fromTo(
+          mainRef.current.firstElementChild,
+          { opacity: 0, y: 10 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.3,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+      }
+    }, mainRef);
+
+    return () => ctx.revert();
+  }, [activeView, authLoading]);
+
+  // GSAP crisp popover animation for account dropdown
+  useEffect(() => {
+    if (!avatarDropdownOpen || !dropdownRef.current) return;
+    const prefersReduced = typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const tween = gsap.fromTo(
+      dropdownRef.current,
+      { opacity: 0, y: -6, scale: 0.98 },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.18,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+      }
+    );
+    return () => tween.kill();
+  }, [avatarDropdownOpen]);
 
   // Update document title per active view
   useEffect(() => {
@@ -506,7 +575,7 @@ export default function App() {
                 </button>
 
               {avatarDropdownOpen && (
-                <div style={{
+                <div ref={dropdownRef} style={{
                   position: 'absolute',
                   top: 'calc(100% + 10px)',
                   right: 0,
@@ -516,8 +585,7 @@ export default function App() {
                   borderRadius: '14px',
                   boxShadow: 'var(--shadow-lg)',
                   zIndex: 200,
-                  overflow: 'hidden',
-                  animation: 'slideInUp 0.2s ease forwards'
+                  overflow: 'hidden'
                 }}>
                   {/* Account info header */}
                   <div style={{ padding: '14px 16px', borderBottom: '1px solid var(--border-color)' }}>
@@ -589,7 +657,7 @@ export default function App() {
       </header>
 
         {/* Content View Container */}
-        <main className="content-container" onClick={() => setAvatarDropdownOpen(false)}>
+        <main ref={mainRef} className="content-container" onClick={() => setAvatarDropdownOpen(false)}>
           {renderContent()}
         </main>
 

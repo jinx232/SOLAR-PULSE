@@ -10,7 +10,7 @@ import {
   Copy,
   Check,
   Globe
-} from 'lucide-react';
+} from './Icons';
 import { globalSolarZones, normalizeSolarZone } from './Calculator';
 import { useSolar } from '../context/SolarContext';
 

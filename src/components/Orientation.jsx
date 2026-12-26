@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { 
   Compass, 
   CheckCircle2
-} from 'lucide-react';
+} from './Icons';
 import { searchPostalCode } from '../utils/postalLookup';
 
 const panelTypes = [

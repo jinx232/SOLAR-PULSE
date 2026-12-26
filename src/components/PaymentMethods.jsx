@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Landmark } from 'lucide-react';
+import { ArrowRight, Landmark } from './Icons';
 import { PaystackIcon, FlutterwaveIcon } from './ProviderIcons';
 
 export default function PaymentMethods({ plan, onBack, onContinue }) {

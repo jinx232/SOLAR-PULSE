@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Mail, User, Clock3, Hash, Edit3, Check, X, Camera, Trash2, KeyRound, Eye, EyeOff, CheckCircle2, AlertCircle, Info, Download, MessageSquare, ExternalLink } from 'lucide-react';
+import { Mail, User, Clock3, Hash, Edit3, Check, X, Camera, Trash2, KeyRound, Eye, EyeOff, CheckCircle2, AlertCircle, Info, Download, MessageSquare, ExternalLink } from './Icons';
 import { auth, updatePassword, updateProfile, loadUserAvatar, saveUserAvatar, removeUserAvatar, deleteUserAccount } from '../utils/firebase';
 
 export default function Profile({ user, setUser, onComplaint }) {

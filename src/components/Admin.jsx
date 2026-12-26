@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Activity, BarChart3, CheckCircle2, Clock3, ShieldCheck, Users, Zap } from 'lucide-react';
+import { Activity, BarChart3, CheckCircle2, Clock3, ShieldCheck, Users, Zap } from './Icons';
 import { subscribeToActiveUsers, subscribeToPaidUsers, subscribeToSupportTickets, updateTicketStatus, isAdminUser } from '../utils/firebase';
 
 export default function Admin({ user }) {
